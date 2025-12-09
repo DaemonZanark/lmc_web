@@ -1,0 +1,47 @@
+<?php
+
+/**
+ * Created by Reliese Model.
+ */
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * Class Atelier
+ * 
+ * @property int $idmanifestation
+ * @property string|null $description
+ * 
+ * @property Manifestation $manifestation
+ * @property Collection|SeanceAtelier[] $seance_ateliers
+ *
+ * @package App\Models
+ */
+class Atelier extends Model
+{
+	protected $table = 'ateliers';
+	protected $primaryKey = 'idmanifestation';
+	public $incrementing = false;
+	public $timestamps = false;
+
+	protected $casts = [
+		'idmanifestation' => 'int'
+	];
+
+	protected $fillable = [
+		'description'
+	];
+
+	public function manifestation()
+	{
+		return $this->belongsTo(Manifestation::class, 'idmanifestation');
+	}
+
+	public function seance_ateliers()
+	{
+		return $this->hasMany(SeanceAtelier::class, 'idmanifestation');
+	}
+}
