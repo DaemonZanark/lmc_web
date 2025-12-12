@@ -1,59 +1,125 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎵 LMC Festival – Guide de démarrage
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Bienvenue sur le projet **LMC Festival** ! Ce guide vous aidera à installer, configurer et lancer l’application en toute simplicité.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Installation rapide
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **Cloner le dépôt**
+   ```bash
+   git clone git@gitlab.dombtsig.local:ap4_lmc/lmc_web.git
+   cd lmc_web
+   ```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+2. **Installer les dépendances PHP (Laravel)**
+   ```bash
+   composer install
+   ```
 
-## Learning Laravel
+3. **Installer les dépendances front-end**
+   ```bash
+   npm install
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+4. **Copier le fichier d’environnement**
+   ```bash
+   cp .env.example .env
+   ```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+5. **Générer la clé d’application**
+   ```bash
+   php artisan key:generate
+   ```
 
-## Laravel Sponsors
+6. **Configurer la base de données**
+   > Modifiez les variables suivantes dans le fichier `.env` :
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=192.168.101.30   # Adresse de votre serveur MySQL
+   DB_PORT=3306             # Port MySQL (par défaut : 3306)
+   DB_DATABASE=lmc_festival_dev   # Nom de la base de données
+   DB_USERNAME=nom_de_votre_user        # Utilisateur MySQL
+   DB_PASSWORD=mdp_de_votre_user      # Mot de passe MySQL
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+`
 
-### Premium Partners
+7. **Démarrer le serveur de développement**
+   ```bash
+   php artisan serve
+   ```
+   Accédez ensuite à [http://localhost:8000](http://localhost:8000)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+8. **Compiler les assets front-end**
+   ```bash
+   npm run dev
+   ```
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🌱 Gestion des branches Git
 
-## Code of Conduct
+### Créer une nouvelle branche
+```bash
+# Remplacez <nom-de-votre-branche> par un nom explicite
+git checkout -b <nom-de-votre-branche>
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Lister les branches
+```bash
+git branch
+```
 
-## Security Vulnerabilities
+### Changer de branche
+```bash
+git checkout <nom-de-votre-branche>
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Mettre à jour votre branche avec la branche principale
+```bash
+git fetch origin
+# Si la branche principale s'appelle 'main' ou 'master', adaptez la commande :
+git rebase origin/main
+```
 
-## License
+### Fusionner votre branche dans la branche principale
+```bash
+git checkout main
+# ou master selon le projet
+git merge <nom-de-votre-branche>
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Supprimer une branche locale
+```bash
+git branch -d <nom-de-votre-branche>
+```
+
+---
+
+## 🛠️ Commandes utiles
+
+- Lancer les tests :
+  ```bash
+  php artisan test
+  # ou
+  ./vendor/bin/pest
+  ```
+- Rafraîchir la base de données :
+  ```bash
+  php artisan migrate:fresh --seed
+  ```
+- Compiler les assets en production :
+  ```bash
+  npm run build
+  ```
+
+---
+
+## 📚 Ressources
+- [Documentation Laravel](https://laravel.com/docs)
+- [Documentation Node.js/NPM](https://docs.npmjs.com/)
+
+---
+
+**Bon développement !**
