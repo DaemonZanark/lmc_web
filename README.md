@@ -109,6 +109,10 @@ git branch -d <nom-de-votre-branche>
   ```bash
   php artisan migrate:fresh --seed
   ```
+- Générer les modèles à partir de la base de données :
+   ```bash
+   php artisan code:models
+   ```
 - Compiler les assets en production :
   ```bash
   npm run build
