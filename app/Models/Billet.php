@@ -15,14 +15,13 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $idbillet
  * @property int $idreservation
  * @property int $idetatbillet
- * @property int $idpersonne
+ * @property int $iduser
  * @property string|null $qrcode
- * @property Carbon|null $datescan
+ * @property Carbon|null $datescann
  * 
  * @property Reservation $reservation
  * @property Etatbillet $etatbillet
  * @property Staff $staff
- * @property Personne $personne
  *
  * @package App\Models
  */
@@ -35,16 +34,16 @@ class Billet extends Model
 	protected $casts = [
 		'idreservation' => 'int',
 		'idetatbillet' => 'int',
-		'idpersonne' => 'int',
-		'datescan' => 'datetime'
+		'iduser' => 'int',
+		'datescann' => 'datetime'
 	];
 
 	protected $fillable = [
 		'idreservation',
 		'idetatbillet',
-		'idpersonne',
+		'iduser',
 		'qrcode',
-		'datescan'
+		'datescann'
 	];
 
 	public function reservation()
@@ -59,11 +58,6 @@ class Billet extends Model
 
 	public function staff()
 	{
-		return $this->belongsTo(Staff::class, 'idpersonne');
-	}
-
-	public function personne()
-	{
-		return $this->belongsTo(Personne::class, 'idpersonne');
+		return $this->belongsTo(Staff::class, 'iduser');
 	}
 }

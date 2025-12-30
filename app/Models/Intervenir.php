@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
  * Class Intervenir
  * 
  * @property int $idmanifestation
- * @property int $idpersonne
+ * @property int $iduser
  * 
  * @property Conference $conference
  * @property Intervenant $intervenant
@@ -27,7 +27,7 @@ class Intervenir extends Model
 
 	protected $casts = [
 		'idmanifestation' => 'int',
-		'idpersonne' => 'int'
+		'iduser' => 'int'
 	];
 
 	public function conference()
@@ -37,6 +37,6 @@ class Intervenir extends Model
 
 	public function intervenant()
 	{
-		return $this->belongsTo(Intervenant::class, 'idpersonne');
+		return $this->belongsTo(Intervenant::class, 'iduser');
 	}
 }

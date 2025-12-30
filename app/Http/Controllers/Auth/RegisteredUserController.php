@@ -33,12 +33,26 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-        ]);
+            'phone' => ['nullable', 'string', 'max:255'],
+            'country' => ['nullable', 'string', 'max:255'],
+            'zip' => ['nullable', 'string', 'max:255'],
+        ], 
+        ['password.confirmed' => 'Les deux mots de passe ne correspondent pas.',
+                'email.lowercase' => "L'adresse e-mail ne doit pas contenir de majuscules.",
+                'email.unique' => "Cette adresse e-mail est déjà utilisée.",
+                'name.required' => 'Le nom est obligatoire.',
+                'email.required' => "L'adresse e-mail est obligatoire.",
+                'password.required' => 'Le mot de passe est obligatoire.',
+                ]
+        );
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'phone' => $request->phone,
+            'country' => $request->country,
+            'zip' => $request->zip,
         ]);
 
         event(new Registered($user));

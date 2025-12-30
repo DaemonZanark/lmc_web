@@ -1,15 +1,11 @@
 <?php
 
+use App\Http\Controllers\FormController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
-});
-
-
-Route::get('/conn', function () {
-    return view('connection');
 });
 
 Route::get('/dashboard', function () {

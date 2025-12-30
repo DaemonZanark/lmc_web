@@ -1,48 +1,85 @@
 <?php
 
+/**
+ * Created by Reliese Model.
+ */
+
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Carbon\Carbon;
+use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-
-class User extends Authenticatable
+/**
+ * Class User
+ * 
+ * @property int $id
+ * @property string $name
+ * @property string $email
+ * @property Carbon|null $email_verified_at
+ * @property string|null $phone
+ * @property string $country
+ * @property string $zip
+ * @property string $password
+ * @property string|null $remember_token
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * 
+ * @property Animateur|null $animateur
+ * @property Artiste|null $artiste
+ * @property Intervenant|null $intervenant
+ * @property Participant|null $participant
+ * @property Staff|null $staff
+ *
+ * @package App\Models
+ */
+class User extends Authenticatable implements AuthenticatableContract
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+	use Notifiable;
+	protected $table = 'users';
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
+	protected $casts = [
+		'email_verified_at' => 'datetime'
+	];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+	protected $hidden = [
+		'password',
+		'remember_token'
+	];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
+	protected $fillable = [
+		'name',
+		'email',
+		'email_verified_at',
+		'phone',
+		'country',
+		'zip',
+		'password',
+		'remember_token'
+	];
+
+	public function animateur()
+	{
+		return $this->hasOne(Animateur::class, 'iduser');
+	}
+
+	public function artiste()
+	{
+		return $this->hasOne(Artiste::class, 'iduser');
+	}
+
+	public function intervenant()
+	{
+		return $this->hasOne(Intervenant::class, 'iduser');
+	}
+
+	public function participant()
+	{
+		return $this->hasOne(Participant::class, 'iduser');
+	}
+
+	public function staff()
+	{
+		return $this->hasOne(Staff::class, 'iduser');
+	}
 }

@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * Class Animer
  * 
- * @property int $idpersonne
+ * @property int $iduser
  * @property int $idseance
  * 
  * @property Animateur $animateur
@@ -26,13 +26,13 @@ class Animer extends Model
 	public $timestamps = false;
 
 	protected $casts = [
-		'idpersonne' => 'int',
+		'iduser' => 'int',
 		'idseance' => 'int'
 	];
 
 	public function animateur()
 	{
-		return $this->belongsTo(Animateur::class, 'idpersonne');
+		return $this->belongsTo(Animateur::class, 'iduser');
 	}
 
 	public function seance_atelier()

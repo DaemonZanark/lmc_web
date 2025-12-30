@@ -17,16 +17,16 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $idmoyenpaiement
  * @property int $idmanifestation
  * @property int|null $idcodepromo
- * @property int $idpersonne
+ * @property int $iduser
  * @property string $nbplacesreservees
  * @property int|null $montant
  * @property Carbon|null $datereservation
  * @property Carbon|null $datepaiement
  * 
- * @property CodePromo|null $code_promo
- * @property Manifestation $manifestation
- * @property MoyenPaiement $moyen_paiement
  * @property Participant $participant
+ * @property MoyenPaiement $moyen_paiement
+ * @property Manifestation $manifestation
+ * @property CodePromo|null $code_promo
  * @property Collection|Billet[] $billets
  *
  * @package App\Models
@@ -41,7 +41,7 @@ class Reservation extends Model
 		'idmoyenpaiement' => 'int',
 		'idmanifestation' => 'int',
 		'idcodepromo' => 'int',
-		'idpersonne' => 'int',
+		'iduser' => 'int',
 		'montant' => 'int',
 		'datereservation' => 'datetime',
 		'datepaiement' => 'datetime'
@@ -51,21 +51,16 @@ class Reservation extends Model
 		'idmoyenpaiement',
 		'idmanifestation',
 		'idcodepromo',
-		'idpersonne',
+		'iduser',
 		'nbplacesreservees',
 		'montant',
 		'datereservation',
 		'datepaiement'
 	];
 
-	public function code_promo()
+	public function participant()
 	{
-		return $this->belongsTo(CodePromo::class, 'idcodepromo');
-	}
-
-	public function manifestation()
-	{
-		return $this->belongsTo(Manifestation::class, 'idmanifestation');
+		return $this->belongsTo(Participant::class, 'iduser');
 	}
 
 	public function moyen_paiement()
@@ -73,9 +68,14 @@ class Reservation extends Model
 		return $this->belongsTo(MoyenPaiement::class, 'idmoyenpaiement');
 	}
 
-	public function participant()
+	public function manifestation()
 	{
-		return $this->belongsTo(Participant::class, 'idpersonne');
+		return $this->belongsTo(Manifestation::class, 'idmanifestation');
+	}
+
+	public function code_promo()
+	{
+		return $this->belongsTo(CodePromo::class, 'idcodepromo');
 	}
 
 	public function billets()

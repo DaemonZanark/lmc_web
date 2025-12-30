@@ -12,12 +12,16 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * Class Staff
  * 
- * @property int $idpersonne
+ * @property int $iduser
  * @property int $idrole
  * @property bool|null $estresponsable
+ * @property string $nom
+ * @property string $prenom
+ * @property string|null $numtelephone
+ * @property string|null $mail
  * 
- * @property Personne $personne
  * @property RoleStaff $role_staff
+ * @property User $user
  * @property Collection|Billet[] $billets
  *
  * @package App\Models
@@ -25,33 +29,37 @@ use Illuminate\Database\Eloquent\Model;
 class Staff extends Model
 {
 	protected $table = 'staff';
-	protected $primaryKey = 'idpersonne';
+	protected $primaryKey = 'iduser';
 	public $incrementing = false;
 	public $timestamps = false;
 
 	protected $casts = [
-		'idpersonne' => 'int',
+		'iduser' => 'int',
 		'idrole' => 'int',
 		'estresponsable' => 'bool'
 	];
 
 	protected $fillable = [
 		'idrole',
-		'estresponsable'
+		'estresponsable',
+		'nom',
+		'prenom',
+		'numtelephone',
+		'mail'
 	];
-
-	public function personne()
-	{
-		return $this->belongsTo(Personne::class, 'idpersonne');
-	}
 
 	public function role_staff()
 	{
 		return $this->belongsTo(RoleStaff::class, 'idrole');
 	}
 
+	public function user()
+	{
+		return $this->belongsTo(User::class, 'iduser');
+	}
+
 	public function billets()
 	{
-		return $this->hasMany(Billet::class, 'idpersonne');
+		return $this->hasMany(Billet::class, 'iduser');
 	}
 }
