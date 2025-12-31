@@ -23,26 +23,26 @@
             </style>
         @endif
     </head>
-    <body>
-        <x-header></x-header>
+    <body class="bg-gray-100">
+        <x-header />
 
-        <div class="mx-auto sm:px-6 lg:px-8">
-            <main class="flex w-full">
-                @if (Route::has('login'))
-                    @auth
-                        <div class="h-14.5 hidden lg:flex items-center justify-center lg:justify-end w-full lg:max-w-4xl max-w-[335px] mt-6 lg:mt-12">
-                            <p>Bienvenue <strong>{{ Auth::user()->name }}</strong> !</p>
-                        </div>
-                    @else
-                        <div class="h-14.5 hidden lg:flex items-center justify-center lg:justify-end w-full lg:max-w-4xl max-w-[335px] mt-6 lg:mt-12">
-                            <p>Bienvenue dans la page d'accueil</p>
-                        </div>
-                    @endauth    
-
-                @endif
-            </main>
-        </div>
-
-        
+        <main class="min-h-screen">
+            <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 mt-10">
+                <section class="rounded-lg bg-white shadow-sm border border-gray-100 px-6 py-6">
+                    @if (Route::has('login'))
+                        @auth
+                            <p class="text-lg text-[#373f51] text-center">
+                                Bienvenue <span class="font-semibold">{{ Auth::user()->name }}</span> !
+                            </p>
+                        @else
+                            <p class="text-lg text-[#373f51] text-center">
+                                Bienvenue sur la page d’accueil
+                            </p>
+                        @endauth
+                    @endif
+                </section>
+            </div>
+        </main>
     </body>
+
 </html>

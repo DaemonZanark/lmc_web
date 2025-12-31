@@ -93,8 +93,6 @@
                 </a>
             </div>
 
-            
-
             {{-- Bouton --}}
             <div class="pt-2">
                 <button
