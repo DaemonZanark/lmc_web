@@ -18,8 +18,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $idmanifestation
  * @property Carbon|null $dateseance
  * 
- * @property Atelier $atelier
  * @property Lieux $lieux
+ * @property Atelier $atelier
  * @property Collection|Animer[] $animers
  *
  * @package App\Models
@@ -42,14 +42,14 @@ class SeanceAtelier extends Model
 		'dateseance'
 	];
 
-	public function atelier()
-	{
-		return $this->belongsTo(Atelier::class, 'idmanifestation');
-	}
-
 	public function lieux()
 	{
 		return $this->belongsTo(Lieux::class, 'idlieux');
+	}
+
+	public function atelier()
+	{
+		return $this->belongsTo(Atelier::class, 'idmanifestation');
 	}
 
 	public function animers()

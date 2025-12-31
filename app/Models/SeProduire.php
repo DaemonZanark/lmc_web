@@ -12,10 +12,10 @@ use Illuminate\Database\Eloquent\Model;
  * Class SeProduire
  * 
  * @property int $idmanifestation
- * @property int $idpersonne
+ * @property int $iduser
  * 
- * @property Artiste $artiste
  * @property Concert $concert
+ * @property Artiste $artiste
  *
  * @package App\Models
  */
@@ -27,16 +27,16 @@ class SeProduire extends Model
 
 	protected $casts = [
 		'idmanifestation' => 'int',
-		'idpersonne' => 'int'
+		'iduser' => 'int'
 	];
-
-	public function artiste()
-	{
-		return $this->belongsTo(Artiste::class, 'idpersonne');
-	}
 
 	public function concert()
 	{
 		return $this->belongsTo(Concert::class, 'idmanifestation');
+	}
+
+	public function artiste()
+	{
+		return $this->belongsTo(Artiste::class, 'iduser');
 	}
 }

@@ -6,6 +6,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
@@ -14,6 +15,15 @@ use Illuminate\Database\Eloquent\Model;
  * 
  * @property int $idmanifestation
  * @property string $duree
+ * @property string $nom
+ * @property Carbon|null $datedebut
+ * @property string $capacitemax
+ * @property string $description
+ * @property bool|null $payante
+ * @property string|null $afficheurl
+ * @property string|null $resume
+ * @property int|null $placerestante
+ * @property Carbon|null $datefin
  * 
  * @property Manifestation $manifestation
  * @property Collection|SeProduire[] $se_produires
@@ -28,11 +38,24 @@ class Concert extends Model
 	public $timestamps = false;
 
 	protected $casts = [
-		'idmanifestation' => 'int'
+		'idmanifestation' => 'int',
+		'datedebut' => 'datetime',
+		'payante' => 'bool',
+		'placerestante' => 'int',
+		'datefin' => 'datetime'
 	];
 
 	protected $fillable = [
-		'duree'
+		'duree',
+		'nom',
+		'datedebut',
+		'capacitemax',
+		'description',
+		'payante',
+		'afficheurl',
+		'resume',
+		'placerestante',
+		'datefin'
 	];
 
 	public function manifestation()

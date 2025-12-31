@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $idavis
  * @property int $idetat
  * @property int $idmanifestation
- * @property int $idpersonne
+ * @property int $iduser
  * @property string $note
  * @property string|null $commentaire
  * 
@@ -33,20 +33,20 @@ class Avi extends Model
 	protected $casts = [
 		'idetat' => 'int',
 		'idmanifestation' => 'int',
-		'idpersonne' => 'int'
+		'iduser' => 'int'
 	];
 
 	protected $fillable = [
 		'idetat',
 		'idmanifestation',
-		'idpersonne',
+		'iduser',
 		'note',
 		'commentaire'
 	];
 
 	public function participant()
 	{
-		return $this->belongsTo(Participant::class, 'idpersonne');
+		return $this->belongsTo(Participant::class, 'iduser');
 	}
 
 	public function etatavi()

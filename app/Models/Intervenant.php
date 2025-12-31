@@ -12,11 +12,15 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * Class Intervenant
  * 
- * @property int $idpersonne
+ * @property int $iduser
  * @property string|null $photo
  * @property string|null $description
+ * @property string $nom
+ * @property string $prenom
+ * @property string|null $numtelephone
+ * @property string|null $mail
  * 
- * @property Personne $personne
+ * @property User $user
  * @property Collection|Intervenir[] $intervenirs
  *
  * @package App\Models
@@ -24,26 +28,30 @@ use Illuminate\Database\Eloquent\Model;
 class Intervenant extends Model
 {
 	protected $table = 'intervenants';
-	protected $primaryKey = 'idpersonne';
+	protected $primaryKey = 'iduser';
 	public $incrementing = false;
 	public $timestamps = false;
 
 	protected $casts = [
-		'idpersonne' => 'int'
+		'iduser' => 'int'
 	];
 
 	protected $fillable = [
 		'photo',
-		'description'
+		'description',
+		'nom',
+		'prenom',
+		'numtelephone',
+		'mail'
 	];
 
-	public function personne()
+	public function user()
 	{
-		return $this->belongsTo(Personne::class, 'idpersonne');
+		return $this->belongsTo(User::class, 'iduser');
 	}
 
 	public function intervenirs()
 	{
-		return $this->hasMany(Intervenir::class, 'idpersonne');
+		return $this->hasMany(Intervenir::class, 'iduser');
 	}
 }
