@@ -1,4 +1,7 @@
 <x-app-layout>
+    @section('without-loader', false)
+
+
     <x-slot name="header">
         <h1 class="text-2xl font-semibold text-[#373f51]">
             Mon profil

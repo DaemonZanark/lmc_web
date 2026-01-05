@@ -46,7 +46,7 @@
                     class="block px-4 py-2 text-sm hover:bg-red-100">
                         Actualités
                     </a>
-                    <a href="#"
+                    <a href="/programmation"
                     class="block px-4 py-2 text-sm hover:bg-red-100">
                         Agenda des festivals
                     </a>
@@ -81,7 +81,7 @@
                     x-transition
                     class="absolute left-0 mt-2 w-48 rounded-md bg-white text-gray-900 shadow-lg z-50"
                 >
-                    <a href="#" class="block px-4 py-2 text-sm hover:bg-red-100">
+                    <a href="/billets" class="block px-4 py-2 text-sm hover:bg-red-100">
                         Billets
                     </a>
                     <a href="#" class="block px-4 py-2 text-sm hover:bg-red-100">
