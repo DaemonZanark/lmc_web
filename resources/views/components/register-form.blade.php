@@ -113,7 +113,6 @@
                     value="{{ old('phone') }}"
                     class="block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:border-[#00a0df] focus:outline-none focus:ring-1 focus:ring-[#00a0df]"
                     placeholder="Entrez votre numéro de téléphone"
-                    required
                 >
                 @error('phone')
                     <p class="text-xs text-red-500">{{ $message }}</p>
