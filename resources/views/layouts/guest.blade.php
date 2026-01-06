@@ -33,13 +33,9 @@
 
     <div class="min-h-screen flex flex-col">
 
-        <x-header />
-
         <main class="flex-1">
             {{ $slot }}
         </main>
-
-        <x-footer />
 
     </div>
 
@@ -47,7 +43,7 @@
         window.addEventListener('load', function () {
             const loader = document.getElementById('loader');
             if (loader) {
-                setTimeout(() => loader.classList.add('hidden'), 80);
+                setTimeout(() => loader.classList.add('hidden'), 120);
             }
         });
 

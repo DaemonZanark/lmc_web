@@ -1,23 +1,33 @@
+
 <x-guest-layout bodyClass="bg-[#0E1016]">
+
+    <x-header />
+
     <main class="text-white">
         {{-- HERO FULLSCREEN --}}
         <section class="relative min-h-screen flex items-center">
             <div class="absolute inset-0">
                 {{-- halo coloré + texture --}}
-                <div class="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#F56476]/40 blur-3xl"></div>
-                <div class="pointer-events-none absolute right-0 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#008DD5]/40 blur-3xl"></div>
+                <div
+                    class="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#F56476]/40 blur-3xl">
+                </div>
+                <div
+                    class="pointer-events-none absolute right-0 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#008DD5]/40 blur-3xl">
+                </div>
                 <div class="absolute inset-0 opacity-15 mix-blend-soft-light"
-                    style="background-image: radial-gradient(circle at 0 0,#EBCBC2 0,transparent 55%), radial-gradient(circle at 100% 100%,#F56476 0,transparent 55%);"></div>
+                     style="background-image: radial-gradient(circle at 0 0,#EBCBC2 0,transparent 55%), radial-gradient(circle at 100% 100%,#F56476 0,transparent 55%);">
+                </div>
             </div>
 
-            <div class="relative mx-36 max-w-fit px-4 sm:px-6 lg:px-8 py-20 lg:py-24 w-full">
-                <div class="grid gap-12 lg:grid-cols-[1.3fr_1fr] items-center">
+            <div class="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24 w-full">
+                <div class="grid gap-10 lg:grid-cols-[1.3fr_1fr] items-center">
                     {{-- bloc texte principal --}}
                     <div>
-                        <div class="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 border border-white/10 mb-4">
+                        <div
+                            class="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 border border-white/10 mb-4">
                             <span class="h-2 w-2 rounded-full bg-[#F56476] animate-pulse"></span>
                             <p class="text-[13px] tracking-wide">
-                                Festival Cale Sons • Août {{ $themeActuel?->annee ?? now()->year }}
+                                Festival Cale Sons • Août 2026
                             </p>
                         </div>
 
@@ -28,13 +38,8 @@
                         @endauth
 
                         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight mb-4">
-                            @if($themeActuel)
-                                <span class="text-[#F56476]">{{ $themeActuel->libelletheme }}</span><br class="hidden sm:block">
-                            @else
-                                Terres de légendes,<br class="hidden sm:block">
-                                <span class="text-[#F56476]">entre racines</span> et futur.
-                            @endif
-                            
+                            Terres de légendes,<br class="hidden sm:block">
+                            <span class="text-[#F56476]">entre racines</span> et futur.
                         </h1>
 
                         <p class="text-sm sm:text-base text-[#EBCBC2] max-w-xl mb-6">
@@ -44,19 +49,19 @@
 
                         <div class="flex flex-wrap items-center gap-3 mb-6">
                             <a href="{{ route('programmation.index') }}"
-                            class="inline-flex items-center justify-center rounded-full bg-[#008DD5] px-6 py-2.5 text-sm font-medium text-white shadow hover:bg-[#0074af] transition">
+                               class="inline-flex items-center justify-center rounded-full bg-[#008DD5] px-6 py-2.5 text-sm font-medium text-white shadow hover:bg-[#0074af] transition">
                                 Voir la programmation
                             </a>
 
-                            <a href="#"
-                            class="inline-flex items-center justify-center rounded-full border border-[#F56476] px-6 py-2.5 text-sm font-medium text-[#F56476] hover:bg-[#F56476] hover:text-white transition">
+                            <a href="{{ route('tickets.index') }}"
+                               class="inline-flex items-center justify-center rounded-full border border-[#F56476] px-6 py-2.5 text-sm font-medium text-[#F56476] hover:bg-[#F56476] hover:text-white transition">
                                 Billetterie
                             </a>
 
                             <div class="flex items-center gap-2 text-[13px] text-[#EBCBC2]">
                                 <ion-icon name="qr-code-outline" class="w-4 h-4"></ion-icon>
                                 <span>Billets dématérialisés & QR code</span>
-                            </div> 
+                            </div>
                         </div>
 
                         {{-- mini stats --}}
@@ -66,7 +71,7 @@
                                 <p>jours de festival</p>
                             </div>
                             <div>
-                                <p class="text-2xl font-semibold text-white">{{ $manifestations->count() }}+</p>
+                                <p class="text-2xl font-semibold text-white">20+</p>
                                 <p>manifestations</p>
                             </div>
                             <div>
@@ -76,91 +81,71 @@
                         </div>
                     </div>
 
-                    {{-- colonne droite : carte soirée d'ouverture dynamique --}}
-                    @if($concertOuverture)
-                        <div class="relative">
-                            <div class="rotate-3 rounded-3xl bg-[#373F51] shadow-xl border border-white/5 h-auto overflow-hidden">
-                                <div class="h-12 bg-gradient-to-r from-[#F56476] via-[#E43F6F] to-[#008DD5]"></div>
+                    {{-- colonne droite : carte diagonale --}}
+                    <div class="relative">
+                        <div class="rotate-3 rounded-3xl bg-[#373F51] shadow-xl border border-white/5 overflow-hidden">
+                            <div class="h-12 bg-gradient-to-r from-[#F56476] via-[#E43F6F] to-[#008DD5]"></div>
 
-                                <div class="px-6 py-5 space-y-4">
-                                    <p class="text-xs font-medium tracking-wide text-[#EBCBC2] uppercase">
-                                        Aperçu de la soirée d'ouverture
+                            <div class="px-6 py-5 space-y-4">
+                                <p class="text-xs font-medium tracking-wide text-[#EBCBC2] uppercase">
+                                    Aperçu de la soirée d’ouverture
+                                </p>
+
+                                <div class="space-y-3 text-sm">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-medium text-white">Concert • Légendes Électriques</span>
+                                        <span
+                                            class="rounded-full bg-[#F56476]/20 text-[#F56476] px-3 py-1 text-[11px] font-medium">
+                                            Jauge 350
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-[#EBCBC2]">
+                                        Maison de la Culture • 21h00 — Immersion sonore entre mythes anciens et beats futuristes.
                                     </p>
+                                </div>
 
-                                    <div class="space-y-3 text-sm">
-                                        <div class="flex items-center space-x-0 justify-between">
-                                            <span class="font-medium text-white">
-                                                @if($concertOuverture->concert)
-                                                    Concert • {{ $concertOuverture->nom }}
-                                                @elseif($concertOuverture->atelier)
-                                                    Atelier • {{ $concertOuverture->nom }}
-                                                @elseif($concertOuverture->conference)
-                                                    Conférence • {{ $concertOuverture->nom }}
-                                                @else
-                                                    {{ $concertOuverture->nom }}
-                                                @endif
-                                            </span>
-                                            <span class="rounded-full text-center   bg-[#F56476]/20 text-[#F56476] px-2 py-1 text-[11px] font-medium">
-                                                Jauge {{ $concertOuverture->capacitemax }}
-                                            </span>
-                                        </div>
-                                        <p class="text-xs text-[#EBCBC2]">
-                                            {{ $concertOuverture->lieux->nom ?? 'Lieu à confirmer' }} • 
-                                            {{ $concertOuverture->datedebut?->format('H\hi') }} — 
-                                            {{ $concertOuverture->resume ?? 'Immersion sonore entre mythes anciens et beats futuristes.' }}
+                                <div class="grid grid-cols-2 gap-3 text-xs text-[#EBCBC2]">
+                                    <div class="rounded-lg bg-black/20 border border-white/5 px-3 py-3">
+                                        <p class="font-medium text-white mb-1">Atelier « Racines »</p>
+                                        <p>Création visuelle autour des légendes locales.</p>
+                                    </div>
+                                    <div class="rounded-lg bg-black/20 border border-white/5 px-3 py-3">
+                                        <p class="font-medium text-white mb-1">Conférence</p>
+                                        <p>Entre mythologie et science‑fiction, quelles histoires pour demain ?</p>
+                                    </div>
+                                </div>
+
+                                <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#008DD5] text-[13px]">
+                                            <ion-icon name="ticket-outline"></ion-icon>
+                                        </span>
+                                        <p class="text-[#EBCBC2]">
+                                            Réserve jusqu’à <span class="font-semibold text-white">4 places</span> par manifestation.
                                         </p>
                                     </div>
 
-                                    {{-- Artistes si concert --}}
-                                    @if($concertOuverture->concert && $concertOuverture->concert->artistes && $concertOuverture->concert->artistes->count() > 0)
-                                        <div class="flex flex-wrap gap-2 text-xs text-[#EBCBC2]">
-                                            @foreach($concertOuverture->concert->artistes->take(2) as $artiste)
-                                                <div class="rounded-lg bg-black/20 border border-white/5 px-3 py-3">
-                                                    <p class="font-medium text-white mb-1">{{ $artiste->nom }}</p>
-                                                    <p>{{ $artiste->nomdartiste ?? 'Artiste' }}</p>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    @else
-                                        <div class="grid grid-cols-2 gap-3 text-xs text-[#EBCBC2]">
-                                            <div class="rounded-lg bg-black/20 border border-white/5 px-3 py-3">
-                                                <p class="font-medium text-white mb-1">{{ $concertOuverture->theme_festival?->libelletheme ?? 'Thème' }}</p>
-                                                <p>{{ $concertOuverture->description ?? 'À découvrir' }}</p>
-                                            </div>
-                                        </div>
-                                    @endif
-
-                                    <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-                                        <div class="flex items-center gap-2">
-                                            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#008DD5] text-[13px]">
-                                                <ion-icon name="ticket-outline"></ion-icon>
-                                            </span>
-                                            <p class="text-[#EBCBC2]">
-                                                Réserve jusqu'à <span class="font-semibold text-white">4 places</span> par manifestation.
-                                            </p>
-                                        </div>
-
-                                        <a href="{{ route('programmation.show', $concertOuverture) }}"
-                                        class="hidden sm:inline-flex text-[12px] font-semibold text-[#EBCBC2] hover:text-white underline-offset-4 hover:underline">
-                                            Découvrir la soirée
-                                        </a>
-                                    </div>
+                                    <a href="{{ route('programmation.index') }}"
+                                       class="hidden sm:inline-flex text-[12px] font-semibold text-[#EBCBC2] hover:text-white underline-offset-4 hover:underline">
+                                        Découvrir la soirée
+                                    </a>
                                 </div>
                             </div>
                         </div>
-                    @endif
+                    </div>
                 </div>
             </div>
 
             {{-- petit scroll indicator --}}
-            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-[11px] text-[#EBCBC2]">
+            <div
+                class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-[11px] text-[#EBCBC2]">
                 <span class="mb-1">Faites défiler</span>
                 <div class="h-8 w-4 rounded-full border border-[#EBCBC2]/60 flex items-start justify-center p-1">
                     <div class="h-2 w-1 rounded-full bg-[#EBCBC2] animate-bounce"></div>
                 </div>
             </div>
         </section>
-
 
         {{-- SECTIONS SUIVANTES SUR LE MÊME FOND + HALOS --}}
         <div class="relative">
@@ -177,56 +162,79 @@
 
             </div>
 
+            {{-- SECTION PROGRAMMATION À L’AFFICHE --}}
+            <section class="relative py-12 sm:py-16">
+                <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                    <div class="rounded-3xl bg-[#151826]/95 border border-white/10 shadow-xl px-6 py-7 sm:px-8 sm:py-8">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                            <div class="flex items-center gap-2">
+                                <span
+                                    class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#008DD5] text-white text-lg">
+                                    <ion-icon name="calendar-outline"></ion-icon>
+                                </span>
+                                <div>
+                                    <h2 class="text-xl sm:text-2xl font-semibold text-white">
+                                        À l’affiche
+                                    </h2>
+                                    <p class="text-xs text-[#EBCBC2]/80">
+                                        Les prochaines manifestations à ne pas manquer.
+                                    </p>
+                                </div>
+                            </div>
 
-            {{-- Section Programmation --}}
-            <section id="programmation" class="py-24 relative ">
-                {{-- Halos --}}
-                <div class="absolute inset-0 pointer-events-none">
-                    <div class="absolute top-1/4 right-1/3 w-96 h-96 bg-[#E43F6F]/15 rounded-full blur-3xl"></div>
-                    <div class="absolute bottom-1/4 left-1/4 w-80 h-80 bg-[#008DD5]/15 rounded-full blur-3xl"></div>
-                </div>
+                            <a href="{{ route('programmation.index') }}"
+                               class="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#EBCBC2] hover:text-white underline-offset-4 hover:underline">
+                                Toute la programmation
+                                <ion-icon name="arrow-forward-outline" class="w-3.5 h-3.5"></ion-icon>
+                            </a>
+                        </div>
 
-                <div class="container mx-auto px-4 relative z-10">
-                    {{-- Header section --}}
-                    <div class="text-center mb-16">
-                        <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#008DD5] via-[#F56476] to-[#E43F6F] bg-clip-text text-transparent">
-                            Programmation
-                        </h2>
-                        <p class="text-lg text-white/70 max-w-2xl mx-auto">
-                            Découvrez les prochains événements du festival
-                        </p>
+                        <div class="grid gap-5 md:grid-cols-3">
+                            @forelse($featuredEvents ?? [] as $event)
+                                <article
+                                    class="flex flex-col rounded-2xl bg-[#1E2233]/95 border border-white/10 overflow-hidden">
+                                    <div class="h-1.5 bg-gradient-to-r from-[#F56476] via-[#E43F6F] to-[#008DD5]"></div>
+
+                                    <div class="px-4 py-4 flex-1 flex flex-col">
+                                        <p class="text-[11px] font-medium text-[#EBCBC2]/90 mb-1 uppercase tracking-wide">
+                                            {{ $event->type_label }}
+                                        </p>
+
+                                        <h3 class="text-sm font-semibold text-white mb-1 line-clamp-2">
+                                            {{ $event->title }}
+                                        </h3>
+
+                                        <p class="text-[11px] text-[#EBCBC2]/80 mb-2">
+                                            {{ $event->start_at->format('d/m • H\hi') }} • {{ $event->venue->name }}
+                                        </p>
+
+                                        <p class="text-xs text-[#EBCBC2]/80 line-clamp-3 mb-4">
+                                            {{ $event->short_description }}
+                                        </p>
+
+                                        <div class="mt-auto flex items-center justify-between text-[11px]">
+                                            <span class="inline-flex items-center gap-1 text-[#EBCBC2]/80">
+                                                <ion-icon name="people-outline" class="w-3.5 h-3.5"></ion-icon>
+                                                <span>Jauge : {{ $event->capacity }} places</span>
+                                            </span>
+
+                                            <a href="{{ route('events.show', $event) }}"
+                                               class="inline-flex items-center gap-1 font-semibold text-[#008DD5] hover:text-[#5bc3ff]">
+                                                Détails
+                                                <ion-icon name="chevron-forward-outline" class="w-3.5 h-3.5"></ion-icon>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </article>
+                            @empty
+                                <p class="text-sm text-[#EBCBC2]/85">
+                                    La programmation détaillée sera dévoilée prochainement. Abonne‑toi pour ne rien manquer.
+                                </p>
+                            @endforelse
+                        </div>
                     </div>
-
-                    @if($manifestations && $manifestations->count() > 0)
-                        {{-- Grille des manifestations --}}
-                        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-12">
-                            @foreach($manifestations as $manifestation)
-                                <x-manifestation-card :manifestation="$manifestation" />
-                            @endforeach
-                        </div>
-
-                        {{-- Bouton voir toute la programmation --}}
-                        <div class="text-center">
-                            <a href="{{ route('programmation.index') }}"
-                            class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#008DD5] to-[#E43F6F] rounded-full text-white font-semibold hover:scale-105 transition-transform shadow-lg shadow-[#008DD5]/30">
-                                Voir toute la programmation
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                                </svg>
-                            </a>
-                        </div>
-                    @else
-                        <div class="text-center py-16">
-                            <p class="text-xl text-white/50 mb-8">La programmation sera bientôt disponible !</p>
-                            <a href="{{ route('programmation.index') }}"
-                            class="inline-flex items-center gap-2 px-6 py-3 border border-[#008DD5] rounded-full text-[#008DD5] font-semibold hover:bg-[#008DD5] hover:text-white transition">
-                                Suivre les actualités
-                            </a>
-                        </div>
-                    @endif
                 </div>
             </section>
-
 
             {{-- SECTION UNIVERS + SPONSORS DANS UN SEUL PANNEAU CLAIR --}}
             <section class="relative pb-16 sm:pb-20 pt-12 sm:pt-16">
@@ -351,5 +359,7 @@
             </section>
         </div>
     </main>
+
+    <x-footer />
 
 </x-guest-layout>

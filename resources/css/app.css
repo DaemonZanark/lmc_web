@@ -5,9 +5,6 @@
 * {
     font-family: 'BIZ UDPGothic', sans-serif;
 }
-html {
-    scroll-behavior: smooth;
-}
 
 .loader-container {
     position: fixed;

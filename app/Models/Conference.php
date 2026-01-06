@@ -67,16 +67,4 @@ class Conference extends Model
 	{
 		return $this->hasMany(Intervenir::class, 'idmanifestation');
 	}
-
-	public function intervenants()
-	{
-		return $this->belongsToMany(
-			Intervenant::class,
-			'intervenir',
-			'idmanifestation',
-			'iduser',
-			'idmanifestation',
-			'iduser'
-		);
-	}
 }
