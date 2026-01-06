@@ -65,16 +65,4 @@ class Exposition extends Model
 	{
 		return $this->hasMany(Participer::class, 'idmanifestation');
 	}
-	public function artistes()
-	{
-		return $this->belongsToMany(
-			Artiste::class,
-			'participer',        // Table pivot
-			'idmanifestation',   // Foreign key de Exposition dans participer
-			'iduser',            // Foreign key de Artiste dans participer
-			'idmanifestation',   // Local key de Exposition
-			'iduser'             // Local key de Artiste (clé primaire)
-		)->select('artistes.*');  // ✅ Sélectionner uniquement les colonnes d'artistes
-	}
-	
 }

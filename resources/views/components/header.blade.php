@@ -46,7 +46,8 @@
                     class="block px-4 py-2 text-sm hover:bg-red-100">
                         Actualités
                     </a>
-                    <a href="{{ route('programmation.index') }}" class="block px-4 py-2 text-sm hover:bg-red-100">
+                    <a href="/programmation"
+                    class="block px-4 py-2 text-sm hover:bg-red-100">
                         Agenda des festivals
                     </a>
                     <a href="#"
