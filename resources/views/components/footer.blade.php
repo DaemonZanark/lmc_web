@@ -1,3 +1,11 @@
+@php
+    // Récupère depuis le cache ou la DB si pas en cache
+    $themeActuel = Cache::remember('theme_actuel', 3600, function () {
+        return \App\Models\ThemeFestival::where('annee', now()->year)->first();
+    });
+    $themeAc = $themeActuel ? ($themeActuel->libelletheme . ' • ' . $themeActuel->annee) : 'Festival Cale Sons';
+@endphp
+
 <footer class="relative mt-10 bg-[rgba(55,63,81,0.7)] text-[#EBCBC2] w-full">
     {{-- halos très légers pour rappeler la home --}}
     <div class="pointer-events-none absolute inset-0 overflow-hidden">
@@ -46,7 +54,7 @@
                 </div>
 
                 <p class="text-[11px] text-[#EBCBC2]/70 text-left md:text-right">
-                    Terres de légendes • Entre racines et futur – {{ now()->year }}
+                    {{ $themeAc }}
                 </p>
             </div>
         </div>

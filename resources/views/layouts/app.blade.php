@@ -44,16 +44,18 @@
             @endisset
 
             <!-- Page Content -->
-            <main>
+            <main class="min-h-screen">
                 {{ $slot }}
             </main>
+
+            <x-footer />
         </div>
 
         <script>
             window.addEventListener('load', function () {
                 const loader = document.getElementById('loader');
                 if (loader) {
-                    setTimeout(() => loader.classList.add('hidden'), 120);
+                    setTimeout(() => loader.classList.add('hidden'), 80);
                 }
             });
         
