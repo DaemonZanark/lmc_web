@@ -65,4 +65,19 @@ class Atelier extends Model
 	{
 		return $this->hasMany(SeanceAtelier::class, 'idmanifestation');
 	}
+
+	public function animateurs()
+    {
+        return $this->hasManyThrough(
+            Animateur::class,
+            SeanceAtelier::class,
+            'idmanifestation',  // Clé étrangère sur seance_atelier
+            'iduser',           // Clé étrangère sur animateurs
+            'idmanifestation',  // Clé locale sur ateliers
+            'idseance'          // Clé locale sur seance_atelier
+        )
+        ->join('animer', 'seance_atelier.idseance', '=', 'animer.idseance')
+        ->select('animateurs.*')
+        ->distinct();
+    }
 }

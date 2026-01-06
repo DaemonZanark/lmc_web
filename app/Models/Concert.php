@@ -67,4 +67,17 @@ class Concert extends Model
 	{
 		return $this->hasMany(SeProduire::class, 'idmanifestation');
 	}
+
+	public function artistes()
+	{
+		return $this->belongsToMany(
+			Artiste::class,
+			'se_produire',
+			'idmanifestation',
+			'iduser',
+			'idmanifestation',
+			'iduser'
+		)->select('artistes.*');
+	}
+
 }

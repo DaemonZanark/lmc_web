@@ -1,15 +1,13 @@
 <?php
 
-use App\Http\Controllers\FormController;
-use App\Http\Controllers\ProgrammationController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\TicketShopController;
+use App\Http\Controllers\Web\HomeController;
+use App\Http\Controllers\Web\ProgrammationController;
+use App\Http\Controllers\Web\ProfileController;
+use App\Http\Controllers\Web\TicketShopController;
 use Illuminate\Support\Facades\Route;
 use Symfony\Contracts\EventDispatcher\Event;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index'])->name('welcome');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
