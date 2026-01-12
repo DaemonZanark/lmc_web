@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $idsponsor
  * @property int|null $idrang
  * @property string $nomsponsor
- * @property string|null $montantinvesti
+ * @property float|null $montantinvesti
  * 
  * @property RangsSponsor|null $rangs_sponsor
  * @property Collection|CodePromo[] $code_promos
@@ -30,7 +30,8 @@ class Sponsor extends Model
 	public $timestamps = false;
 
 	protected $casts = [
-		'idrang' => 'int'
+		'idrang' => 'int',
+		'montantinvesti' => 'float'
 	];
 
 	protected $fillable = [

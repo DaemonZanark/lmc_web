@@ -9,6 +9,25 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Ajuste la taille des drapeaux */
+.fi {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 0.25rem;
+    display: inline-block;
+    line-height: 1.5rem;
+}
+
+/* Animation au survol */
+#selected-flag .fi {
+    transition: transform 0.2s ease;
+}
+
+#idpays:hover ~ #selected-flag .fi {
+    transform: scale(1.1);
+}
+
+
 .loader-container {
     position: fixed;
     inset: 0;

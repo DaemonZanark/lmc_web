@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $idpays
  * @property string $nompays
  * 
- * @property Collection|Participant[] $participants
+ * @property Collection|User[] $users
  *
  * @package App\Models
  */
@@ -29,8 +29,58 @@ class Pay extends Model
 		'nompays'
 	];
 
-	public function participants()
+	public function getCodeAttribute()
+    {
+        $mapping = [
+            // Europe
+            'France' => 'fr',
+            'Belgique' => 'be',
+            'Suisse' => 'ch',
+            'Luxembourg' => 'lu',
+            'Allemagne' => 'de',
+            'Espagne' => 'es',
+            'Italie' => 'it',
+            'Royaume-Uni' => 'gb',
+            'Portugal' => 'pt',
+            'Pays-Bas' => 'nl',
+            'Autriche' => 'at',
+            'Grèce' => 'gr',
+            'Irlande' => 'ie',
+            'Pologne' => 'pl',
+            'Suède' => 'se',
+            'Norvège' => 'no',
+            'Danemark' => 'dk',
+            'Finlande' => 'fi',
+            
+            // Amériques
+            'Canada' => 'ca',
+            'États-Unis' => 'us',
+            'Mexique' => 'mx',
+            'Brésil' => 'br',
+            'Argentine' => 'ar',
+            
+            // Afrique
+            'Maroc' => 'ma',
+            'Algérie' => 'dz',
+            'Tunisie' => 'tn',
+            'Sénégal' => 'sn',
+            'Côte d\'Ivoire' => 'ci',
+            
+            // Asie
+            'Japon' => 'jp',
+            'Chine' => 'cn',
+            'Inde' => 'in',
+            'Corée du Sud' => 'kr',
+        ];
+
+
+
+        return $mapping[$this->nompays] ?? 'un';
+    }
+
+
+	public function users()
 	{
-		return $this->hasMany(Participant::class, 'idpays');
+		return $this->hasMany(User::class, 'idpays');
 	}
 }

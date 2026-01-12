@@ -14,7 +14,6 @@ use Illuminate\Database\Eloquent\Model;
  * Class Concert
  * 
  * @property int $idmanifestation
- * @property string $duree
  * @property string $nom
  * @property Carbon|null $datedebut
  * @property string $capacitemax
@@ -24,6 +23,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $resume
  * @property int|null $placerestante
  * @property Carbon|null $datefin
+ * @property int $duree
  * 
  * @property Manifestation $manifestation
  * @property Collection|SeProduire[] $se_produires
@@ -39,6 +39,7 @@ class Concert extends Model
 
 	protected $casts = [
 		'idmanifestation' => 'int',
+		'duree' => 'int',
 		'datedebut' => 'datetime',
 		'payante' => 'bool',
 		'placerestante' => 'int',
@@ -79,5 +80,5 @@ class Concert extends Model
 			'iduser'
 		)->select('artistes.*');
 	}
-
+	
 }

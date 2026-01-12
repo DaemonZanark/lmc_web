@@ -14,8 +14,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $idmanifestation
  * @property int $iduser
  * 
- * @property Exposition $exposition
  * @property Artiste $artiste
+ * @property Exposition $exposition
  *
  * @package App\Models
  */
@@ -30,13 +30,13 @@ class Participer extends Model
 		'iduser' => 'int'
 	];
 
-	public function exposition()
-	{
-		return $this->belongsTo(Exposition::class, 'idmanifestation');
-	}
-
 	public function artiste()
 	{
 		return $this->belongsTo(Artiste::class, 'iduser');
+	}
+
+	public function exposition()
+	{
+		return $this->belongsTo(Exposition::class, 'idmanifestation');
 	}
 }

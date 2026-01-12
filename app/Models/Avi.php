@@ -15,12 +15,12 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $idetat
  * @property int $idmanifestation
  * @property int $iduser
- * @property string $note
+ * @property int $note
  * @property string|null $commentaire
  * 
- * @property Participant $participant
  * @property Etatavi $etatavi
  * @property Manifestation $manifestation
+ * @property User $user
  *
  * @package App\Models
  */
@@ -33,7 +33,8 @@ class Avi extends Model
 	protected $casts = [
 		'idetat' => 'int',
 		'idmanifestation' => 'int',
-		'iduser' => 'int'
+		'iduser' => 'int',
+		'note' => 'int'
 	];
 
 	protected $fillable = [
@@ -44,11 +45,6 @@ class Avi extends Model
 		'commentaire'
 	];
 
-	public function participant()
-	{
-		return $this->belongsTo(Participant::class, 'iduser');
-	}
-
 	public function etatavi()
 	{
 		return $this->belongsTo(Etatavi::class, 'idetat');
@@ -57,5 +53,10 @@ class Avi extends Model
 	public function manifestation()
 	{
 		return $this->belongsTo(Manifestation::class, 'idmanifestation');
+	}
+
+	public function user()
+	{
+		return $this->belongsTo(User::class, 'iduser');
 	}
 }

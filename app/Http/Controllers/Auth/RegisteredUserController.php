@@ -31,27 +31,35 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'last_name' => ['required', 'string', 'max:128'],
+            'first_name' => ['required', 'string', 'max:128'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'phone' => ['nullable', 'string', 'max:255'],
-            'country' => ['nullable', 'string', 'max:255'],
-            'zip' => ['nullable', 'string', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'idpays' => ['required', 'exists:pays,idpays'],
+            'zip' => ['required', 'string', 'max:10'],
         ], 
         ['password.confirmed' => 'Les deux mots de passe ne correspondent pas.',
+                'password.required' => 'Le mot de passe est obligatoire.',
+                'email.required' => "L'adresse e-mail est obligatoire.",
                 'email.lowercase' => "L'adresse e-mail ne doit pas contenir de majuscules.",
                 'email.unique' => "Cette adresse e-mail est déjà utilisée.",
-                'name.required' => 'Le nom est obligatoire.',
-                'email.required' => "L'adresse e-mail est obligatoire.",
-                'password.required' => 'Le mot de passe est obligatoire.',
+                'name.required' => 'Le nom d\'utilisateur est obligatoire.',
+                'last_name.required' => 'Le nom de famille est obligatoire.',
+                'first_name.required' => 'Le prénom est obligatoire.',
+                'idpays.required' => 'Le pays est obligatoire.',
+                'zip.required' => 'Le code postal est obligatoire.',
                 ]
         );
 
         $user = User::create([
             'name' => $request->name,
+            'last_name' => $request->last_name,
+            'first_name' => $request->first_name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'phone' => $request->phone,
-            'country' => $request->country,
+            'idpays' => $request->idpays,
             'zip' => $request->zip,
         ]);
 

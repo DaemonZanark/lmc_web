@@ -22,7 +22,7 @@ use Illuminate\Database\Eloquent\Model;
  * 
  * @property RoleStaff $role_staff
  * @property User $user
- * @property Collection|Billet[] $billets
+ * @property Collection|Travailler[] $travaillers
  *
  * @package App\Models
  */
@@ -58,8 +58,8 @@ class Staff extends Model
 		return $this->belongsTo(User::class, 'iduser');
 	}
 
-	public function billets()
+	public function travaillers()
 	{
-		return $this->hasMany(Billet::class, 'iduser');
+		return $this->hasMany(Travailler::class, 'iduser');
 	}
 }

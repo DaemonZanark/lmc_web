@@ -2,7 +2,7 @@
     'action' => route('register'),
     'method' => 'POST',
     'showError' => false,
-    'countries' => ['FR' => 'France', 'BE' => 'Belgique', 'CH' => 'Suisse'], // tableau ['FR' => 'France', ...]
+    'countries' => \App\Models\Pay::all(),
 ])
 
 <section class="mx-auto max-w-md rounded-lg bg-white pb-10 shadow-sm">
@@ -11,7 +11,7 @@
         <h1 class="text-2xl font-semibold text-white">S’inscrire</h1>
     </div>
 
-    <div class="px-8 pt-6 space-y-6">
+    <div class="px-8 pt-2 space-y-6">
         {{-- Alerte erreur --}}
         @if($showError && $errors->any())
             <div class="flex items-start gap-3 rounded-full border border-[#f5667a] bg-[#fff5f7] px-5 py-3 text-sm text-[#333]">
@@ -26,10 +26,49 @@
         <form method="POST" action="{{ $action }}" class="space-y-5">
             @csrf
 
+            {{-- last_name --}}
+            <div class="space-y-1">
+                <label for="last_name" class="text-sm font-medium text-gray-900">
+                    Nom <span class="text-[#f5667a]">*</span>
+                </label>
+                <input
+                    id="last_name"
+                    name="last_name"
+                    type="text"
+                    value="{{ old('last_name') }}"
+                    class="block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:border-[#00a0df] focus:outline-none focus:ring-1 focus:ring-[#00a0df]"
+                    placeholder="Entrez votre nom de famille"
+                    required
+                >
+                @error('last_name')
+                    <p class="text-xs text-red-500">{{ $message }}</p>
+                @enderror
+            </div>
+
+            {{-- first_name --}}
+            <div class="space-y-1">
+                <label for="first_name" class="text-sm font-medium text-gray-900">
+                    Prénom <span class="text-[#f5667a]">*</span>
+                </label>
+                <input
+                    id="first_name"
+                    name="first_name"
+                    type="text"
+                    value="{{ old('first_name') }}"
+                    class="block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:border-[#00a0df] focus:outline-none focus:ring-1 focus:ring-[#00a0df]"
+                    placeholder="Entrez votre prénom"
+                    required
+                >
+                @error('first_name')
+                    <p class="text-xs text-red-500">{{ $message }}</p>
+                @enderror
+            </div>
+
+
             {{-- Nom --}}
             <div class="space-y-1">
                 <label for="name" class="text-sm font-medium text-gray-900">
-                    Nom <span class="text-[#f5667a]">*</span>
+                    Nom d'utilisateur <span class="text-[#f5667a]">*</span>
                 </label>
                 <input
                     id="name"
@@ -37,7 +76,7 @@
                     type="text"
                     value="{{ old('name') }}"
                     class="block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:border-[#00a0df] focus:outline-none focus:ring-1 focus:ring-[#00a0df]"
-                    placeholder="Entrez votre nom"
+                    placeholder="Entrez un nom d'utilisateur"
                     required
                     autocomplete="name"
                 >
@@ -46,7 +85,7 @@
                 @enderror
             </div>
 
-
+            
             {{-- Email --}}
             <div class="space-y-1">
                 <label for="email" class="text-sm font-medium text-gray-900">
@@ -118,33 +157,56 @@
                     <p class="text-xs text-red-500">{{ $message }}</p>
                 @enderror
             </div>
-
-            {{-- Pays --}}
-            <div class="space-y-1">
-                <label for="country" class="text-sm font-medium text-gray-900">
-                    Pays de résidence <span class="text-[#f5667a]">*</span>
+            
+            {{-- Pays avec drapeaux (utilise l'accessor getCodeAttribute) --}}
+            <div>
+                <label for="idpays" class="block text-gray-900 text-sm font-medium mb-2">
+                    Pays de résidence <span class="text-red-400">*</span>
                 </label>
                 <div class="relative">
-                    <select
-                        id="country"
-                        name="country"
-                        class="block w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 focus:border-[#00a0df] focus:outline-none focus:ring-1 focus:ring-[#00a0df]"
+                    <select 
+                        name="idpays" 
+                        id="idpays" 
+                        class="w-full pl-14 pr-10 py-3 bg-white/5 border border-white/10 rounded-xl text-gray-900 focus:ring-2 focus:ring-[#008DD5] focus:border-transparent transition-all duration-200 appearance-none cursor-pointer hover:bg-white/10"
                         required
+                        onchange="updateFlag(this)"
+                        placeholder="Sélectionner votre pays"
                     >
-                        <option value="">Sélectionnez votre pays</option>
-                        @foreach($countries as $code => $label)
-                            <option value="{{ $code }}" @selected(old('country') == $code)>{{ $label }}</option>
+                        <option value="" data-code="" class="bg-white">Sélectionnez votre pays</option>
+                        @foreach($countries as $country)
+                            <option 
+                                value="{{ $country->idpays }}" 
+                                data-code="{{ strtolower($country->code) }}"
+                                class="bg-white"
+                                {{ old('idpays') == $country->idpays ? 'selected' : '' }}
+                            >
+                                {{ $country->nompays }}
+                            </option>
                         @endforeach
                     </select>
-                    <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-gray-500">
-                        ▾
+                    
+                    {{-- Drapeau dynamique --}}
+                    <span id="selected-flag" class="absolute left-4 top-1/2 -translate-y-1/2 text-2xl pointer-events-none">
+                        🌍 
                     </span>
+                    
+                    {{-- Icône chevron --}}
+                    <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                        <svg class="w-5 h-5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </div>
                 </div>
-                @error('country')
-                    <p class="text-xs text-red-500">{{ $message }}</p>
+                @error('idpays')
+                    <p class="flex items-center gap-1 text-red-400 text-xs mt-1.5">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                        </svg>
+                        {{ $message }}
+                    </p>
                 @enderror
             </div>
-
+             
             {{-- Code postal --}}
             <div class="space-y-1">
                 <label for="zip" class="text-sm font-medium text-gray-900">
@@ -164,6 +226,14 @@
                 @enderror
             </div>
 
+            {{-- Lien vers la page de connexion --}}
+            <div class="flex flex-col items-center pt-4">
+                <a href="{{ route('login') }}"
+                       class="text-sm text-[#00a0df] underline-offset-2 hover:underline">
+                    Déjà inscrit ? Connectez-vous !
+                </a>
+            </div>
+
             {{-- Bouton --}}
             <div class="pt-2">
                 <button
@@ -173,6 +243,32 @@
                     S’inscrire
                 </button>
             </div>
+
+            
         </form>
     </div>
 </section>
+
+{{-- Script pour mettre à jour le drapeau --}}
+<script>
+    function updateFlag(select) {
+        const selectedOption = select.options[select.selectedIndex];
+        const countryCode = selectedOption.getAttribute('data-code');
+        const flagElement = document.getElementById('selected-flag');
+        
+        if (countryCode && countryCode !== '') {
+            // Utilise flag-icons CSS
+            flagElement.innerHTML = `<span class="fi fi-${countryCode}"></span>`;
+        } else {
+            flagElement.textContent = '🌍';
+        }
+    }
+
+    // Met à jour le drapeau au chargement si un pays est pré-sélectionné
+    document.addEventListener('DOMContentLoaded', function() {
+        const select = document.getElementById('idpays');
+        if (select.value) {
+            updateFlag(select);
+        }
+    });
+</script>

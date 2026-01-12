@@ -18,13 +18,13 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $idtheme
  * @property string $nom
  * @property Carbon|null $datedebut
- * @property string $capacitemax
+ * @property Carbon|null $datefin
+ * @property int $capacitemax
+ * @property int|null $placerestante
  * @property string $description
+ * @property string|null $resume
  * @property bool|null $payante
  * @property string|null $afficheurl
- * @property string|null $resume
- * @property int|null $placerestante
- * @property Carbon|null $datefin
  * 
  * @property Lieux $lieux
  * @property ThemeFestival $theme_festival
@@ -34,6 +34,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property Conference|null $conference
  * @property Exposition|null $exposition
  * @property Collection|Reservation[] $reservations
+ * @property Collection|Travailler[] $travaillers
  * @property Collection|Viser[] $visers
  *
  * @package App\Models
@@ -48,9 +49,10 @@ class Manifestation extends Model
 		'idlieux' => 'int',
 		'idtheme' => 'int',
 		'datedebut' => 'datetime',
-		'payante' => 'bool',
+		'datefin' => 'datetime',
+		'capacitemax' => 'int',
 		'placerestante' => 'int',
-		'datefin' => 'datetime'
+		'payante' => 'bool'
 	];
 
 	protected $fillable = [
@@ -58,13 +60,13 @@ class Manifestation extends Model
 		'idtheme',
 		'nom',
 		'datedebut',
+		'datefin',
 		'capacitemax',
-		'description',
-		'payante',
-		'afficheurl',
-		'resume',
 		'placerestante',
-		'datefin'
+		'description',
+		'resume',
+		'payante',
+		'afficheurl'
 	];
 
 	public function lieux()
@@ -105,6 +107,11 @@ class Manifestation extends Model
 	public function reservations()
 	{
 		return $this->hasMany(Reservation::class, 'idmanifestation');
+	}
+
+	public function travaillers()
+	{
+		return $this->hasMany(Travailler::class, 'idmanifestation');
 	}
 
 	public function visers()

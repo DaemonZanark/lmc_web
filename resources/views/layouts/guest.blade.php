@@ -21,6 +21,7 @@
     <!-- Icon -->
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -47,7 +48,7 @@
         window.addEventListener('load', function () {
             const loader = document.getElementById('loader');
             if (loader) {
-                setTimeout(() => loader.classList.add('hidden'), 80);
+                setTimeout(() => loader.classList.add('hidden'), 120);
             }
         });
 

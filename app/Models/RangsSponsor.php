@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Model;
  * 
  * @property int $idrang
  * @property string $libellerang
- * @property string $quotaplaces
+ * @property int $quotaplaces
  * 
  * @property Collection|Sponsor[] $sponsors
  *
@@ -25,6 +25,10 @@ class RangsSponsor extends Model
 	protected $table = 'rangs_sponsors';
 	protected $primaryKey = 'idrang';
 	public $timestamps = false;
+
+	protected $casts = [
+		'quotaplaces' => 'int'
+	];
 
 	protected $fillable = [
 		'libellerang',

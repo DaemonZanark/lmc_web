@@ -10,25 +10,32 @@ use Carbon\Carbon;
 use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+
 /**
  * Class User
  * 
  * @property int $id
- * @property string $name
+ * @property string|null $name
+ * @property string $first_name
+ * @property string $last_name
  * @property string $email
  * @property Carbon|null $email_verified_at
  * @property string|null $phone
- * @property string $country
+ * @property int|null $idpays
  * @property string $zip
  * @property string $password
  * @property string|null $remember_token
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * 
+ * @property Pay|null $pay
  * @property Animateur|null $animateur
  * @property Artiste|null $artiste
+ * @property Collection|Avi[] $avis
  * @property Intervenant|null $intervenant
- * @property Participant|null $participant
+ * @property Collection|Reservation[] $reservations
  * @property Staff|null $staff
  *
  * @package App\Models
@@ -39,7 +46,8 @@ class User extends Authenticatable implements AuthenticatableContract
 	protected $table = 'users';
 
 	protected $casts = [
-		'email_verified_at' => 'datetime'
+		'email_verified_at' => 'datetime',
+		'idpays' => 'int'
 	];
 
 	protected $hidden = [
@@ -49,14 +57,21 @@ class User extends Authenticatable implements AuthenticatableContract
 
 	protected $fillable = [
 		'name',
+		'first_name',
+		'last_name',
 		'email',
 		'email_verified_at',
 		'phone',
-		'country',
+		'idpays',
 		'zip',
 		'password',
 		'remember_token'
 	];
+
+	public function pay()
+	{
+		return $this->belongsTo(Pay::class, 'idpays');
+	}
 
 	public function animateur()
 	{
@@ -68,14 +83,19 @@ class User extends Authenticatable implements AuthenticatableContract
 		return $this->hasOne(Artiste::class, 'iduser');
 	}
 
+	public function avis()
+	{
+		return $this->hasMany(Avi::class, 'iduser');
+	}
+
 	public function intervenant()
 	{
 		return $this->hasOne(Intervenant::class, 'iduser');
 	}
 
-	public function participant()
+	public function reservations()
 	{
-		return $this->hasOne(Participant::class, 'iduser');
+		return $this->hasMany(Reservation::class, 'iduser');
 	}
 
 	public function staff()

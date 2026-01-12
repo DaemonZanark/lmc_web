@@ -18,15 +18,15 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $idmanifestation
  * @property int|null $idcodepromo
  * @property int $iduser
- * @property string $nbplacesreservees
- * @property int|null $montant
+ * @property int $nbplacesreservees
+ * @property float|null $montant
  * @property Carbon|null $datereservation
  * @property Carbon|null $datepaiement
  * 
- * @property Participant $participant
- * @property MoyenPaiement $moyen_paiement
- * @property Manifestation $manifestation
  * @property CodePromo|null $code_promo
+ * @property Manifestation $manifestation
+ * @property MoyenPaiement $moyen_paiement
+ * @property User $user
  * @property Collection|Billet[] $billets
  *
  * @package App\Models
@@ -42,7 +42,8 @@ class Reservation extends Model
 		'idmanifestation' => 'int',
 		'idcodepromo' => 'int',
 		'iduser' => 'int',
-		'montant' => 'int',
+		'nbplacesreservees' => 'int',
+		'montant' => 'float',
 		'datereservation' => 'datetime',
 		'datepaiement' => 'datetime'
 	];
@@ -58,14 +59,9 @@ class Reservation extends Model
 		'datepaiement'
 	];
 
-	public function participant()
+	public function code_promo()
 	{
-		return $this->belongsTo(Participant::class, 'iduser');
-	}
-
-	public function moyen_paiement()
-	{
-		return $this->belongsTo(MoyenPaiement::class, 'idmoyenpaiement');
+		return $this->belongsTo(CodePromo::class, 'idcodepromo');
 	}
 
 	public function manifestation()
@@ -73,9 +69,14 @@ class Reservation extends Model
 		return $this->belongsTo(Manifestation::class, 'idmanifestation');
 	}
 
-	public function code_promo()
+	public function moyen_paiement()
 	{
-		return $this->belongsTo(CodePromo::class, 'idcodepromo');
+		return $this->belongsTo(MoyenPaiement::class, 'idmoyenpaiement');
+	}
+
+	public function user()
+	{
+		return $this->belongsTo(User::class, 'iduser');
 	}
 
 	public function billets()
