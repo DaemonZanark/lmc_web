@@ -13,9 +13,43 @@
         @csrf
     </form>
 
-    <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6">
+    <form method="post" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="mt-6 space-y-6">
         @csrf
         @method('patch')
+
+        <div class="mt-4">
+            <label class="text-sm font-medium text-gray-700" for="profile_photo">
+                Photo de profil
+            </label>
+
+            <input
+                id="profile_photo"
+                name="profile_photo"
+                type="file"
+                accept="image/*"
+                class="mt-1 w-full border-gray-300 shadow-sm"
+            >
+            @error('profile_photo')
+                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="flex flex-row items-center gap-4">
+            @if ($user->profile_photo)
+                <img src="{{ asset('storage/'.$user->profile_photo) }}"
+                    alt="Photo de profil actuelle"
+                    class="h-40 w-40 object-cover rounded-md mb-2">
+
+                <div class="mt-2">
+                    <label class="inline-flex items-center">
+                        <input type="checkbox" name="remove_profile_photo" class="form-checkbox text-indigo-600">
+                        <span class="ml-2 text-sm text-gray-600">Supprimer la photo de profil actuelle</span>
+                    </label>
+                </div>       
+            @else
+                <p class="text-sm text-red-600">Aucune photo de profil téléchargée.</p>
+            @endif
+        </div>
 
         <div>
             <x-input-label for="name" :value="__('Nom d\'utilisateur')" />
