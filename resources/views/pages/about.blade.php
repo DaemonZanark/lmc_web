@@ -14,13 +14,13 @@
             <div class="relative max-w-5xl mx-auto px-4 text-center">
                 <h1 class="text-4xl md:text-5xl font-bold mb-4">
                     <span class="bg-gradient-to-r from-[#008DD5] via-[#F56476] to-[#E43F6F] bg-clip-text text-transparent">
-                        À propos de Cale Son
+                        À propos de Cale Sons
                     </span>
                 </h1>
 
                 <p class="text-[#EBCBC2] max-w-2xl mx-auto">
-                    Un festival, une plateforme, et une vision :
-                    relier les cultures, les légendes et les sons d’aujourd’hui.
+                    Un festival culturel pluridisciplinaire qui relie héritage,
+                    création contemporaine et expériences immersives.
                 </p>
             </div>
         </section>
@@ -33,103 +33,62 @@
 
             <div class="relative max-w-5xl mx-auto px-4 space-y-10">
 
-                {{-- BLOC 1 : LE FESTIVAL --}}
+                {{-- BLOC 1 --}}
                 <div class="rounded-3xl bg-[#373F51]/70 border border-white/10 px-6 sm:px-10 py-10">
-                    <h2 class="text-2xl font-semibold mb-6 text-[#E43F6F]">
-                        Le festival Son
+                    <h2 class="text-2xl font-semibold mb-4 text-[#E43F6F]">
+                        Une renaissance pour 2026
                     </h2>
 
-                    <div class="space-y-4 text-sm text-[#EBCBC2]">
+                    <div class="space-y-3 text-sm text-[#EBCBC2]">
                         <p>
-                            <strong class="text-white">Cale Son</strong> est un festival culturel pluridisciplinaire
-                            qui se tient chaque été à Angers.
-                            Il propose une programmation mêlant concerts, conférences, ateliers et expositions
-                            dans des lieux emblématiques de la ville.
+                            Après une annulation marquante, le festival
+                            <strong class="text-white">Cale Sons revient en 2026</strong>
+                            avec l’ambition de se réinventer.
                         </p>
-
                         <p>
-                            Chaque édition s’articule autour d’un thème fort, invitant le public à explorer
-                            les liens entre traditions, récits mythologiques et créations contemporaines.
-                        </p>
-
-                        <p>
-                            Le festival met en lumière des artistes émergents et confirmés,
-                            favorisant la rencontre entre les publics et les disciplines.
+                            Sur quatre jours en août, le festival propose une programmation
+                            riche mêlant concerts, expositions, conférences et ateliers,
+                            dans différents lieux culturels de la ville.
                         </p>
                     </div>
                 </div>
 
-                {{-- BLOC 2 : L’UNIVERS & LA VISION --}}
+                {{-- BLOC 2 --}}
                 <div class="rounded-3xl bg-[#373F51]/70 border border-white/10 px-6 sm:px-10 py-10">
-                    <h2 class="text-2xl font-semibold mb-6 text-[#E43F6F]">
-                        Un univers entre racines et futur
+                    <h2 class="text-2xl font-semibold mb-4 text-[#E43F6F]">
+                        Terres de Légendes
                     </h2>
 
-                    <div class="space-y-4 text-sm text-[#EBCBC2]">
+                    <div class="space-y-3 text-sm text-[#EBCBC2]">
                         <p>
-                            L’univers de Cale Son s’inspire des <strong class="text-white">légendes, mythes et cultures
-                            populaires</strong>, réinterprétés à travers des formes artistiques actuelles.
+                            Chaque édition s’articule autour d’une thématique forte.
+                            Celle de 2026,
+                            <strong class="text-white">« Terres de Légendes : entre racines et futur »</strong>,
+                            explore les liens entre héritage culturel et création contemporaine.
                         </p>
-
                         <p>
-                            Musique électronique, arts visuels, récits oraux et innovations numériques
-                            cohabitent pour créer des expériences immersives et accessibles à tous.
-                        </p>
-
-                        <p>
-                            Le festival défend une vision ouverte et inclusive de la culture,
-                            où la transmission et l’expérimentation vont de pair.
+                            Toutes les manifestations du festival s’inscrivent dans ce fil conducteur,
+                            offrant une expérience cohérente et immersive au public.
                         </p>
                     </div>
                 </div>
 
-                {{-- BLOC 3 : LA PLATEFORME --}}
+                {{-- BLOC 3 --}}
                 <div class="rounded-3xl bg-[#373F51]/70 border border-white/10 px-6 sm:px-10 py-10">
-                    <h2 class="text-2xl font-semibold mb-6 text-[#E43F6F]">
-                        Le site Festival Cale Son
+                    <h2 class="text-2xl font-semibold mb-4 text-[#E43F6F]">
+                        Une expérience connectée
                     </h2>
 
-                    <div class="space-y-4 text-sm text-[#EBCBC2]">
+                    <div class="space-y-3 text-sm text-[#EBCBC2]">
                         <p>
-                            Le site <strong class="text-white">festival-calesSon.com</strong> est la plateforme officielle
-                            du festival.
-                            Il permet de consulter la programmation, découvrir les artistes et réserver
-                            des billets en ligne.
+                            Le site Festival Cale Sons centralise la programmation,
+                            la réservation des manifestations et l’accès aux billets
+                            dématérialisés via QR Code.
                         </p>
-
                         <p>
-                            Chaque utilisateur peut créer un compte personnel pour gérer ses réservations
-                            et accéder à ses billets dématérialisés via QR code.
-                        </p>
-
-                        <p>
-                            Le site est conçu comme un prolongement du festival :
-                            clair, immersif et centré sur l’expérience utilisateur.
-                        </p>
-                    </div>
-                </div>
-
-                {{-- BLOC 4 : L’ÉQUIPE & LES VALEURS --}}
-                <div class="rounded-3xl bg-[#373F51]/70 border border-white/10 px-6 sm:px-10 py-10">
-                    <h2 class="text-2xl font-semibold mb-6 text-[#E43F6F]">
-                        L’équipe & les valeurs
-                    </h2>
-
-                    <div class="space-y-4 text-sm text-[#EBCBC2]">
-                        <p>
-                            Cale Son est porté par une équipe passionnée de professionnels et de bénévoles,
-                            réunis autour de valeurs communes :
-                            <strong class="text-white">créativité, partage et accessibilité culturelle</strong>.
-                        </p>
-
-                        <p>
-                            Le festival s’inscrit dans une démarche responsable,
-                            attentive à son impact environnemental et social.
-                        </p>
-
-                        <p>
-                            Chaque édition est pensée comme une aventure collective,
-                            ouverte aux artistes, partenaires et festivaliers.
+                            Pensée pour un public jeune et connecté, la plateforme
+                            accompagne les festivaliers avant, pendant et après
+                            les événements.
                         </p>
                     </div>
                 </div>
