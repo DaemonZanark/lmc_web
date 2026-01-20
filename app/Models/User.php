@@ -69,7 +69,7 @@ class User extends Authenticatable implements AuthenticatableContract
 		'idpays',
 		'zip',
 		'password',
-		'ids_admin',
+		'id_admin',
 		'remember_token',
 		'profile_photo'
 	];
