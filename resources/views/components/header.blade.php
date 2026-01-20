@@ -2,9 +2,9 @@
 
 <header class="w-full bg-[#373f51] text-white">
     
-    <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-8">
+    <div class="mx-auto flex h-20 max-w-max items-center justify-between px-8">
         {{-- Logo --}}
-        <div class="flex items-center gap-3">
+        <div class="flex items-center mx-4">
             <div class="flex h-16 w-20 items-center justify-center rounded-sm">
                 <span class="text-xl font-normal">
                     <a href="/">
@@ -14,9 +14,8 @@
                 </span>
             </div>
         </div>
-
         {{-- Nav centre --}}
-        <nav class="flex items-center gap-24 text-sm">
+        <nav class="flex items-center gap-20 text-sm">
             
             <div>
                 <span><a href="/" class="hover:text-red-500">Accueil</a></span>
@@ -32,7 +31,7 @@
                     <span>Festivals &amp; Événements</span>
                     <span class="ms-1">
                         <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
                         </svg>
                     </span>
                 </button>
@@ -70,7 +69,7 @@
                     <span>Boutique</span>
                     <span class="ms-1">
                         <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
                         </svg>
                     </span>
                 </button>
@@ -130,10 +129,41 @@
                     <button
                         @click="open = !open"
                         @click.outside="open = false"
+                        class="flex items-center flex-row gap-1 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                    >
+                        <span>Devenir un membre</span>
+                        <span class="ms-1">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                            </svg>
+                        </span>
+                    </button>
+                    <div 
+                        x-show="open"
+                        x-transition
+                        class="absolute left-0 mt-2 w-48 rounded-md bg-white text-gray-900 shadow-lg z-50"
+                    >
+                        <a href="#"
+                        class="block px-4 py-2 text-sm hover:bg-red-100">
+                            Faire une demande
+                        </a>                        
+                        
+                        <a href="#"
+                        class="block px-4 py-2 text-sm hover:bg-red-100">
+                            Mes demandes
+                        </a>
+
+                    </div>
+                </div>
+
+                <div x-data="{ open: false }" class="relative">
+                    <button
+                        @click="open = !open"
+                        @click.outside="open = false"
                         class="inline-flex items-center gap-3 rounded-full bg-[#424a59]/90 px-4 py-2 text-xs shadow-sm hover:bg-[#424a59] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                     >
                         @if (Auth::user()->profile_photo)
-                            <div class="flex h-10 w-10 items-center justify-center rounded-md overflow-hidden">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-md overflow-hidden">
                                 <img src="{{ asset('storage/'.Auth::user()->profile_photo) }}"
                                     alt="Photo de profil"
                                     class="h-full w-full object-cover">
