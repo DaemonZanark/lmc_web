@@ -109,10 +109,10 @@
                     x-transition
                     class="absolute left-0 mt-2 w-48 rounded-md bg-white text-gray-900 shadow-lg z-50"
                 >
-                    <a href="#" class="block px-4 py-2 text-sm hover:bg-red-100">
+                    <a href="{{ route('about') }}" class="block px-4 py-2 text-sm hover:bg-red-100">
                         À propos
                     </a>
-                    <a href="#" class="block px-4 py-2 text-sm hover:bg-red-100">
+                    <a href="{{ route('contact') }}" class="block px-4 py-2 text-sm hover:bg-red-100">
                         Contact
                     </a>
                 </div>

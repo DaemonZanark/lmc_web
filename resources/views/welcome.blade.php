@@ -17,7 +17,7 @@
                         <div class="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 border border-white/10 mb-4">
                             <span class="h-2 w-2 rounded-full bg-[#F56476] animate-pulse"></span>
                             <p class="text-[13px] tracking-wide">
-                                Festival Cale Sons • Août {{ $themeActuel?->annee ?? now()->year }}
+                                Festival Cale Son • Août {{ $themeActuel?->annee ?? now()->year }}
                             </p>
                         </div>
 
@@ -238,7 +238,7 @@
                         <div>
                             <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                                 <h2 class="text-xl sm:text-2xl font-semibold text-[#373F51]">
-                                    L’univers Cale Sons
+                                    L’univers Cale Son
                                 </h2>
                                 <span class="inline-flex items-center gap-2 text-xs text-[#373F51]/70">
                                     <ion-icon name="planet-outline" class="w-4 h-4"></ion-icon>
@@ -343,7 +343,7 @@
                             </div>
 
                             <p class="mt-5 text-xs text-[#373F51]/80">
-                                Vous souhaitez rejoindre l’aventure Cale Sons ? Contactez l’équipe pour connaître les modalités de partenariat.
+                                Vous souhaitez rejoindre l’aventure Cale Son ? Contactez l’équipe pour connaître les modalités de partenariat.
                             </p>
                         </div>
                     </div>

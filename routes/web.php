@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\OtherController;
 use App\Http\Controllers\Web\HomeController;
 use App\Http\Controllers\Web\ProgrammationController;
 use App\Http\Controllers\Web\ProfileController;
@@ -18,6 +19,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/about', [OtherController::class, 'about'])->name('about');
+Route::get('/contact', [OtherController::class, 'contact'])->name('contact');
+Route::get('/CGU', [OtherController::class, 'CGU'])->name('CGU');
 
 // Programmation Routes
 Route::get('/programmation', [ProgrammationController::class, 'index'])->name('programmation.index');

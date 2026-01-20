@@ -3,7 +3,7 @@
     $themeActuel = Cache::remember('theme_actuel', 3600, function () {
         return \App\Models\ThemeFestival::where('annee', now()->year)->first();
     });
-    $themeAc = $themeActuel ? ($themeActuel->libelletheme . ' • ' . $themeActuel->annee) : 'Festival Cale Sons';
+    $themeAc = $themeActuel ? ($themeActuel->libelletheme . ' • ' . $themeActuel->annee) : 'Festival Cale Son';
 @endphp
 
 <footer class="relative mt-10 bg-[rgba(55,63,81,0.7)] text-[#EBCBC2] w-full">
@@ -23,7 +23,7 @@
                         <ion-icon name="musical-notes-outline"></ion-icon>
                     </span>
                     <p class="text-sm font-semibold text-white tracking-wide">
-                        Festival Cale Sons
+                        Festival Cale Son
                     </p>
                 </div>
 
@@ -31,8 +31,9 @@
                     <a href="{{ url('/') }}" class="hover:text-white transition">Accueil</a>
                     <a href="{{ route('programmation.index') }}" class="hover:text-white transition">Programmation</a>
                     <a href="{{ route('tickets.index') }}" class="hover:text-white transition">Billetterie</a>
-                    <a href="#" class="hover:text-white transition">Infos pratiques</a>
-                    <a href="#" class="hover:text-white transition">Contact</a>
+                    <a href="{{ route('about') }}" class="hover:text-white transition">Infos pratiques</a>
+                    <a href="{{ route('CGU') }}" class="hover:text-white transition">CGU</a>
+                    <a href="{{ route('contact') }}" class="hover:text-white transition">Contact</a>
                 </nav>
             </div>
 
