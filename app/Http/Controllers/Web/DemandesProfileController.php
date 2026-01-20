@@ -2,29 +2,69 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Mail\NewDemandeProfil;
+use App\Models\DemandesProfile;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 class DemandesProfileController extends Controller
 {
-    //
-
-    public function __construct()
+    public function create()
     {
-        throw new \Exception('Not implemented');
+        $demandeEnAttente = DemandesProfile::where('iduser', Auth::id())
+            ->where('statut', 'en_attente')
+            ->first();
+        return view('demandes.create', compact('demandeEnAttente'));
     }
 
-    public function create(Request $request)
+    public function store(Request $request)
     {
-        throw new \Exception('Not implemented');
+        // Vérifier si l'utilisateur a déjà une demande en attente
+        $demandeExistante = DemandesProfile::where('iduser', Auth::id())
+            ->where('statut', 'en_attente')
+            ->exists();
+        if ($demandeExistante) {
+            return back()->with('error', 'Vous avez déjà une demande en attente de traite');
+        }
+        $validated = $request->validate([
+            'type_profil' => 'required|in:intervenant,artiste,animateur',
+            'motivation' => 'required|string|min:50|max:1000',
+            'experience' => 'nullable|string|max:1000',
+        ], [
+            'type_profil.required' => 'Veuillez sélectionner un type de profil.',
+            'type_profil.in' => 'Le type de profil sélectionné est invalide.',
+            'motivation.required' => 'La motivation est obligatoire.',
+            'motivation.min' => 'La motivation doit contenir au moins 50 caractères.',
+            'motivation.max' => 'La motivation ne peut pas dépasser 1000 caractères.',
+            'experience.max' => 'L\'expérience ne peut pas dépasser 1000 caractères.',
+        ]);
+        $demande = DemandesProfile::create([
+            'iduser' => Auth::id(),
+            'type_profil' => $validated['type_profil'],
+            'motivation' => $validated['motivation'],
+            'experience' => $validated['experience'],
+            'statut' => 'en_attente',
+        ]);
+        // Envoyer l'email de notification
+        try {
+            Mail::to(config('mail.admin_email', 'admin@festival-calesons.fr'))
+                ->send(new NewDemandeProfil($demande));
+        } catch (\Exception $e) {
+            // Log l'erreur mais ne bloque pas la demande
+            logger()->error('Erreur envoi email demande profil: ' . $e->getMessage());
+        }
+        return redirect()->route('demandes.mes_demandes')
+            ->with('success', 'Votre demande a été envoyée avec succès ! Vous recevrez une notification par email une fois qu\'elle aura été traitée.');
+
     }
 
-    public function store (Request $request)
+    public function mesDemandes()
     {
-        throw new \Exception('Not implemented');
-    }
-    
-    public function mesDemandes(Request $request)
-    {
-        throw new \Exception('Not implemented');
+        $demandes = DemandesProfile::where('iduser', Auth::id())
+            ->orderBy('date_demande', 'desc')
+            ->get();
+        return view('demandes.mes_demandes', compact('demandes'));
+
     }
 }

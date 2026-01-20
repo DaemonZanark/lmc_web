@@ -143,12 +143,12 @@
                         x-transition
                         class="absolute left-0 mt-2 w-48 rounded-md bg-white text-gray-900 shadow-lg z-50"
                     >
-                        <a href="#"
+                        <a href="{{ route('demandes.create') }}"
                         class="block px-4 py-2 text-sm hover:bg-red-100">
                             Faire une demande
                         </a>                        
                         
-                        <a href="#"
+                        <a href="{{ route('demandes.mes_demandes') }}"
                         class="block px-4 py-2 text-sm hover:bg-red-100">
                             Mes demandes
                         </a>
