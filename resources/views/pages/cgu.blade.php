@@ -1,214 +1,141 @@
 <x-guest-layout bodyClass="bg-[#0E1016]">
-    <section class="relative min-h-screen flex items-center justify-center">
-        <div class="absolute inset-0">
-            {{-- halo coloré + texture --}}
-            <div class="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#F56476]/40 blur-3xl">
+    <main class="text-white">
+
+        {{-- HERO --}}
+        <section class="relative pt-20 pb-20">
+            <div class="absolute inset-0">
+                <div
+                    class="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#F56476]/40 blur-3xl">
+                </div>
+                <div
+                    class="pointer-events-none absolute right-0 top-20 h-[28rem] w-[28rem] rounded-full bg-[#008DD5]/40 blur-3xl">
+                </div>
+                <div class="absolute inset-0 opacity-15 mix-blend-soft-light"
+                    style="background-image: radial-gradient(circle at 0 0,#EBCBC2 0,transparent 55%), radial-gradient(circle at 100% 100%,#F56476 0,transparent 55%);">
+                </div>
             </div>
-            <div
-                class="pointer-events-none absolute right-0 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#008DD5]/40 blur-3xl">
+
+            <div class="relative max-w-5xl mx-auto px-4 text-center">
+
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span
+                        class="bg-gradient-to-r from-[#008DD5] via-[#F56476] to-[#E43F6F] bg-clip-text text-transparent">
+                        Conditions Générales d’Utilisation
+                    </span>
+                </h1>
+
+                <p class="text-[#EBCBC2] max-w-2xl mx-auto">
+                    Cadre légal d’utilisation du site Festival Cale Sons et de ses services de billetterie.
+                </p>
             </div>
-            <div class="absolute inset-0 opacity-15 mix-blend-soft-light"
-                style="background-image: radial-gradient(circle at 0 0,#EBCBC2 0,transparent 55%), radial-gradient(circle at 100% 100%,#F56476 0,transparent 55%);">
+        </section>
+
+        {{-- CONTENU --}}
+        <section class="relative pb-24">
+            <div class="absolute inset-0 pointer-events-none">
+                <div
+                    class="absolute left-1/2 bottom-0 -translate-x-1/2 h-[22rem] w-[22rem] rounded-full bg-[#EBCBC2]/25 blur-3xl">
+                </div>
             </div>
-        </div>
 
-        <div class="py-12">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-white shadow rounded-lg p-6">
+            <div class="relative max-w-5xl mx-auto px-4 space-y-10">
 
-                    <div class="max-w-5xl mx-auto px-4 py-12 text-gray-800">
+                {{-- BLOC 1 : INFORMATIONS GÉNÉRALES --}}
+                <div class="rounded-3xl bg-[#373F51]/70 border border-white/10 px-6 sm:px-10 py-10">
+                    <h2 class="text-2xl font-semibold mb-6 text-[#E43F6F]">
+                        Informations générales
+                    </h2>
 
-                        <h1 class="text-3xl font-bold mb-8">Conditions Générales d’Utilisation (CGU)</h1>
-
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">1. Objet</h2>
+                    <div class="space-y-6 text-sm text-[#EBCBC2]">
+                        <section>
+                            <h3 class="font-semibold text-white mb-2">1. Objet</h3>
                             <p>
-                                Les présentes Conditions Générales d’Utilisation (ci-après « CGU ») ont pour objet de
-                                définir
-                                les modalités d’accès et d’utilisation du site <strong>Festival CaleSong</strong>,
-                                accessible à
-                                l’adresse
-                                <strong>festival-calessong.com</strong> (ci-après « le Site »).
-                            </p>
-                            <p>
-                                Le Site propose un service de consultation de festivals et de billetterie en ligne,
-                                permettant aux utilisateurs de créer un compte et d’acheter des billets pour des
-                                événements.
+                                Les présentes Conditions Générales d’Utilisation (CGU) définissent les modalités d’accès
+                                et d’utilisation du site <strong>Festival CaleSong</strong>,
+                                accessible à l’adresse <strong>festival-calessong.com</strong>.
                             </p>
                         </section>
 
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">2. Mentions légales</h2>
-                            <p>
-                                <strong>Éditeur du site :</strong><br>
-                                Nom / Raison sociale : Les Merges Conflicateurs<br>
-                                Forme juridique : SARL<br>
-                                Adresse du siège social : ANGERS<br>
-                                Email : contact@festival-calessong.com<br>
-                                SIRET / RCS : 123 456 789 00012
+                        <section>
+                            <h3 class="font-semibold text-white mb-2">2. Mentions légales</h3>
+                            <p class="mb-2">
+                                <strong>Éditeur :</strong><br>
+                                Les Merges Conflicateurs – SARL<br>
+                                ANGERS – contact@festival-calessong.com
                             </p>
                             <p>
                                 <strong>Hébergeur :</strong><br>
-                                Nom : OVH<br>
-                                Adresse : 2 rue Kellermann, 59100 Roubaix, France
+                                OVH – 2 rue Kellermann, 59100 Roubaix, France
                             </p>
                         </section>
 
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">3. Accès au site</h2>
+                        <section>
+                            <h3 class="font-semibold text-white mb-2">3. Accès au site</h3>
                             <p>
                                 Le Site est accessible gratuitement à tout utilisateur disposant d’un accès à Internet.
-                                L’éditeur se réserve le droit de suspendre ou limiter l’accès au Site pour des raisons
-                                techniques, de maintenance ou de sécurité.
+                                L’éditeur se réserve le droit d’en suspendre l’accès pour maintenance ou sécurité.
+                            </p>
+                        </section>
+                    </div>
+                </div>
+
+                {{-- BLOC 2 : COMPTE & BILLETTERIE --}}
+                <div class="rounded-3xl bg-[#373F51]/70 border border-white/10 px-6 sm:px-10 py-10">
+                    <h2 class="text-2xl font-semibold mb-6 text-[#E43F6F]">
+                        Compte & billetterie
+                    </h2>
+
+                    <div class="space-y-6 text-sm text-[#EBCBC2]">
+                        <section>
+                            <h3 class="font-semibold text-white mb-2">4. Compte utilisateur</h3>
+                            <p>
+                                La création d’un compte est nécessaire pour accéder à la billetterie.
+                                L’utilisateur est responsable de la confidentialité de ses identifiants.
                             </p>
                         </section>
 
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">4. Création de compte utilisateur</h2>
-                            <p>
-                                L’accès à certains services, notamment la billetterie, nécessite la création d’un compte
-                                utilisateur.
+                        <section>
+                            <h3 class="font-semibold text-white mb-2">5. Billetterie</h3>
+                            <p class="mb-2">
+                                Les billets sont délivrés sous forme électronique après validation du paiement.
                             </p>
                             <p>
-                                L’utilisateur s’engage à fournir des informations exactes, à maintenir la
-                                confidentialité
-                                de ses identifiants et à ne pas créer de comptes frauduleux.
+                                Les prix sont indiqués en euros TTC. Les paiements sont sécurisés via un prestataire
+                                externe.
+                            </p>
+                        </section>
+                    </div>
+                </div>
+
+                {{-- BLOC 3 : RESPONSABILITÉS & DROIT --}}
+                <div class="rounded-3xl bg-[#373F51]/70 border border-white/10 px-6 sm:px-10 py-10">
+                    <h2 class="text-2xl font-semibold mb-6 text-[#E43F6F]">
+                        Responsabilités & cadre légal
+                    </h2>
+
+                    <div class="space-y-6 text-sm text-[#EBCBC2]">
+                        <section>
+                            <h3 class="font-semibold text-white mb-2">Responsabilité & données</h3>
+                            <p class="mb-2">
+                                L’éditeur ne peut être tenu responsable de l’annulation ou de la modification d’un
+                                événement.
                             </p>
                             <p>
-                                L’utilisateur est seul responsable de l’utilisation de son compte.
-                                L’éditeur se réserve le droit de suspendre ou supprimer un compte en cas de non-respect
-                                des
-                                CGU.
+                                Les données personnelles sont traitées conformément au RGPD.
+                                Contact : <strong>contact@festival-calessong.com</strong>
                             </p>
                         </section>
 
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">5. Billetterie</h2>
-
-                            <h3 class="font-semibold">5.1 Fonctionnement</h3>
-                            <p>
-                                Le Site permet l’achat de billets pour des festivals organisés par des tiers (les «
-                                Organisateurs »).
-                            </p>
-                            <p>
-                                Les billets sont délivrés sous forme électronique (PDF, QR code ou équivalent)
-                                après validation du paiement.
-                            </p>
-
-                            <h3 class="font-semibold mt-4">5.2 Prix et paiement</h3>
-                            <p>
-                                Les prix sont indiqués en euros (€), toutes taxes comprises (TTC).
-                                Le paiement est effectué en ligne via un prestataire de paiement sécurisé.
-                            </p>
-                            <p>
-                                L’éditeur n’a à aucun moment accès aux données bancaires de l’utilisateur.
-                            </p>
-                        </section>
-
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">6. Droit de rétractation</h2>
-                            <p>
-                                Conformément à l’article L221-28 du Code de la consommation, les billets de spectacles
-                                et d’événements datés ne bénéficient pas du droit de rétractation.
-                            </p>
-                            <p>
-                                Toute commande est ferme et définitive, sauf conditions particulières prévues par
-                                l’organisateur.
-                            </p>
-                        </section>
-
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">7. Annulation et modification des événements</h2>
-                            <p>
-                                Le Site agit en qualité d’intermédiaire de billetterie.
-                            </p>
-                            <p>
-                                En cas d’annulation, de report ou de modification d’un événement, les conditions de
-                                remboursement
-                                sont définies par l’organisateur de l’événement.
-                            </p>
-                        </section>
-
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">8. Responsabilité</h2>
-                            <p>
-                                L’éditeur s’efforce de fournir des informations fiables mais ne garantit pas leur
-                                exactitude,
-                                notamment lorsque celles-ci sont fournies par les organisateurs.
-                            </p>
-                            <p>
-                                L’éditeur ne saurait être tenu responsable de l’annulation d’un événement,
-                                d’un refus d’accès ou de tout dommage indirect lié à l’utilisation du Site.
-                            </p>
-                        </section>
-
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">9. Propriété intellectuelle</h2>
-                            <p>
-                                L’ensemble des éléments du Site (textes, images, logos, bases de données, code, design)
-                                est protégé par le droit de la propriété intellectuelle.
-                            </p>
-                            <p>
-                                Toute reproduction ou exploitation sans autorisation préalable est interdite.
-                            </p>
-                        </section>
-
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">10. Données personnelles</h2>
-                            <p>
-                                Les données personnelles sont collectées et traitées conformément au Règlement Général
-                                sur la Protection des Données (RGPD).
-                            </p>
-                            <p>
-                                L’utilisateur dispose d’un droit d’accès, de rectification, de suppression, d’opposition
-                                et de portabilité de ses données.
-                            </p>
-                            <p>
-                                Ces droits peuvent être exercés à l’adresse suivante :
-                                <strong>contact@festival-calessong.com</strong>.
-                            </p>
-                        </section>
-
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">11. Cookies</h2>
-                            <p>
-                                Le Site utilise des cookies nécessaires à son bon fonctionnement et à l’amélioration
-                                de l’expérience utilisateur.
-                            </p>
-                            <p>
-                                L’utilisateur peut configurer son navigateur pour refuser tout ou partie des cookies.
-                            </p>
-                        </section>
-
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">12. Liens externes</h2>
-                            <p>
-                                Le Site peut contenir des liens vers des sites tiers.
-                                L’éditeur décline toute responsabilité quant au contenu de ces sites.
-                            </p>
-                        </section>
-
-                        <section class="space-y-4 mb-8">
-                            <h2 class="text-xl font-semibold">13. Modification des CGU</h2>
-                            <p>
-                                L’éditeur se réserve le droit de modifier les présentes CGU à tout moment.
-                                Les CGU applicables sont celles en vigueur à la date de navigation sur le Site.
-                            </p>
-                        </section>
-
-                        <section class="space-y-4">
-                            <h2 class="text-xl font-semibold">14. Droit applicable</h2>
+                        <section>
+                            <h3 class="font-semibold text-white mb-2">Droit applicable</h3>
                             <p>
                                 Les présentes CGU sont soumises au droit français.
-                            </p>
-                            <p>
-                                En cas de litige et à défaut de résolution amiable, les tribunaux compétents seront
-                                ceux du ressort de <strong>ANGERS</strong>.
+                                Tout litige relèvera des tribunaux compétents d’ANGERS.
                             </p>
                         </section>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 </x-guest-layout>
