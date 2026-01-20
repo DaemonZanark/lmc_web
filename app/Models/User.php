@@ -65,8 +65,33 @@ class User extends Authenticatable implements AuthenticatableContract
 		'idpays',
 		'zip',
 		'password',
-		'remember_token'
+		'remember_token',
+		'profile_photo'
 	];
+
+	// App\Models\User.php
+
+	public function getUserRole(): string
+	{
+		if ($this->artiste) {
+			return 'Artiste';
+		}
+
+		if ($this->animateur) {
+			return 'Animateur';
+		}
+
+		if ($this->intervenant) {
+			return 'Intervenant';
+		}
+
+		if ($this->staff) {
+			return 'Staff';
+		}
+
+		return 'Pas de rôle attribué';
+	}
+
 
 	public function pay()
 	{

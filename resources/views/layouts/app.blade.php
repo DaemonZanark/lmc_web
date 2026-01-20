@@ -1,5 +1,5 @@
 @props([
-    'bodyClass' => 'bg-gray-100', // classe optionnelle
+    'bodyClass' => 'bg-gray-100', 
 ])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full overflow-x-hidden">

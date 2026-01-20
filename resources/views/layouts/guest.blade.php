@@ -1,5 +1,5 @@
 @props([
-    'bodyClass' => 'bg-gray-100', // classe optionnelle
+    'bodyClass' => 'bg-gray-100', 
 ])
 
 <!DOCTYPE html>

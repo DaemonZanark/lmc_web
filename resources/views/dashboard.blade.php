@@ -12,6 +12,9 @@
                     </h2>
                     <span class="text-xs uppercase tracking-wide text-[#f5667a]">
                         Connecté
+                        <span class="text-xs pl-7 uppercase text-[#00a0df]">
+                            {{ Auth::user()->getUserRole() }}
+                        </span>
                     </span>
                 </div>
 

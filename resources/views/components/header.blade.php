@@ -132,9 +132,18 @@
                         @click.outside="open = false"
                         class="inline-flex items-center gap-3 rounded-full bg-[#424a59]/90 px-4 py-2 text-xs shadow-sm hover:bg-[#424a59] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                     >
-                        <div class="flex h-8 w-8 items-center justify-center rounded bg-white">
-                            <ion-icon name="people-outline" class="h-6 w-6 text-black"></ion-icon>
-                        </div>
+                        @if (Auth::user()->profile_photo)
+                            <div class="flex h-10 w-10 items-center justify-center rounded-md overflow-hidden">
+                                <img src="{{ asset('storage/'.Auth::user()->profile_photo) }}"
+                                    alt="Photo de profil"
+                                    class="h-full w-full object-cover">
+                            </div>
+                        @else
+                            <div class="flex h-8 w-8 items-center justify-center rounded bg-white">
+                                <ion-icon name="people-outline" class="h-6 w-6 text-black"></ion-icon>
+                            </div>
+                        @endif
+
                         <span class="text-sm">{{ Auth::user()->name }}</span>
                         <svg class="ms-1 h-3 w-3 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
