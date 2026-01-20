@@ -25,7 +25,7 @@
                 </h1>
 
                 <p class="text-[#EBCBC2] max-w-2xl mx-auto">
-                    Cadre légal d’utilisation du site Festival Cale Sons et de ses services de billetterie.
+                    Cadre légal d’utilisation du site Festival Cale Son et de ses services de billetterie.
                 </p>
             </div>
         </section>
@@ -51,8 +51,8 @@
                             <h3 class="font-semibold text-white mb-2">1. Objet</h3>
                             <p>
                                 Les présentes Conditions Générales d’Utilisation (CGU) définissent les modalités d’accès
-                                et d’utilisation du site <strong>Festival CaleSong</strong>,
-                                accessible à l’adresse <strong>festival-calessong.com</strong>.
+                                et d’utilisation du site <strong>Festival CaleSon</strong>,
+                                accessible à l’adresse <strong>festival-calesSon.com</strong>.
                             </p>
                         </section>
 
@@ -61,7 +61,7 @@
                             <p class="mb-2">
                                 <strong>Éditeur :</strong><br>
                                 Les Merges Conflicateurs – SARL<br>
-                                ANGERS – contact@festival-calessong.com
+                                ANGERS – contact@festival-calesSon.com
                             </p>
                             <p>
                                 <strong>Hébergeur :</strong><br>
@@ -122,7 +122,7 @@
                             </p>
                             <p>
                                 Les données personnelles sont traitées conformément au RGPD.
-                                Contact : <strong>contact@festival-calessong.com</strong>
+                                Contact : <strong>contact@festival-calesSon.com</strong>
                             </p>
                         </section>
 

@@ -15,7 +15,7 @@
                     Programmation
                 </h1>
                 <p class="text-lg text-white/70 text-center max-w-2xl mx-auto mb-12">
-                    Découvrez tous les événements du festival Cale Sons
+                    Découvrez tous les événements du festival Cale Son
                 </p>
 
                 {{-- Filtres --}}

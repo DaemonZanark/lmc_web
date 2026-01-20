@@ -20,7 +20,7 @@
 
                 <p class="text-[#EBCBC2] max-w-2xl mx-auto">
                     Une question, un partenariat ou une demande d’information ?
-                    L’équipe Cale Song vous répond.
+                    L’équipe Cale Son vous répond.
                 </p>
             </div>
         </section>
@@ -47,7 +47,7 @@
 
                         <div>
                             <p class="font-semibold text-white mb-1">Email</p>
-                            <p>contact@festival-calessong.com</p>
+                            <p>contact@festival-calesSon.com</p>
                         </div>
 
                         <div>
@@ -118,7 +118,7 @@
                         </p>
                         <p>
                             Contactez-nous directement à l’adresse :
-                            <strong class="text-white">partenariats@festival-calessong.com</strong>
+                            <strong class="text-white">partenariats@festival-calesSon.com</strong>
                         </p>
                     </div>
                 </div>
