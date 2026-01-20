@@ -4,13 +4,12 @@
     'showError' => false,
     'countries' => \App\Models\Pay::all(),
 ])
-
-<section class="mx-auto max-w-md rounded-lg bg-white pb-10 shadow-sm">
-    {{-- Bandeau titre --}}
-    <div class="h-20 rounded-t-lg bg-[#f5667a] px-8 flex items-center">
-        <h1 class="text-2xl font-semibold text-white">S’inscrire</h1>
-    </div>
-
+<div class="mx-auto max-w-md h-20 rounded-lg bg-[#f5667a] px-8 flex items-center justify-between shadow-sm">
+    <h1 class="text-3xl text-white">Inscription</h1>
+    <ion-icon class="text-white w-10 h-10" name="musical-notes-outline"></ion-icon>
+</div>
+<section class="mx-auto max-w-md rounded-lg bg-white mt-2 pb-10 shadow-sm">
+    
     <div class="px-8 pt-2 space-y-6">
         {{-- Alerte erreur --}}
         @if($showError && $errors->any())
