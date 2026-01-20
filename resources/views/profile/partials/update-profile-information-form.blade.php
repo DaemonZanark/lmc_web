@@ -19,7 +19,7 @@
 
         <div class="mt-4">
             <label class="text-sm font-medium text-gray-700" for="profile_photo">
-                Photo de profil
+                Photo de profil (jpg, png, jpeg - max 5Mo, taille recommandée 160x160px)
             </label>
 
             <input
