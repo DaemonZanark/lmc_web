@@ -5,6 +5,7 @@ use App\Http\Controllers\Web\ProgrammationController;
 use App\Http\Controllers\Web\ProfileController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\TicketShopController;
+use App\Http\Controllers\Web\DemandesProfileController;
 use Illuminate\Support\Facades\Route;
 use Symfony\Contracts\EventDispatcher\Event;
 
@@ -16,6 +17,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/devenir-membre', [DemandesProfileController::class, 'create'])->name('demandes_profile.create');
+    Route::post('/devenir-membre', [DemandesProfileController::class, 'store'])->name('demandes_profile.store');
+    Route::get('/mes-demandes', [DemandesProfileController::class, 'mesDemandes'])->name('demandes_profile.mes_demandes');
 });
 
 

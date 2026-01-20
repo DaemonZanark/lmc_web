@@ -26,6 +26,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property int|null $idpays
  * @property string $zip
  * @property string $password
+ * @property string|null $profile_photo
+ * @property bool $is_admin
  * @property string|null $remember_token
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -34,6 +36,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property Animateur|null $animateur
  * @property Artiste|null $artiste
  * @property Collection|Avi[] $avis
+ * @property Collection|DemandesProfile[] $demandes_profiles
  * @property Intervenant|null $intervenant
  * @property Collection|Reservation[] $reservations
  * @property Staff|null $staff
@@ -47,7 +50,8 @@ class User extends Authenticatable implements AuthenticatableContract
 
 	protected $casts = [
 		'email_verified_at' => 'datetime',
-		'idpays' => 'int'
+		'idpays' => 'int',
+		'is_admin' => 'bool'
 	];
 
 	protected $hidden = [
@@ -65,6 +69,7 @@ class User extends Authenticatable implements AuthenticatableContract
 		'idpays',
 		'zip',
 		'password',
+		'ids_admin',
 		'remember_token',
 		'profile_photo'
 	];
@@ -111,6 +116,11 @@ class User extends Authenticatable implements AuthenticatableContract
 	public function avis()
 	{
 		return $this->hasMany(Avi::class, 'iduser');
+	}
+
+	public function demandes_profiles()
+	{
+		return $this->hasMany(DemandesProfile::class, 'iduser');
 	}
 
 	public function intervenant()
