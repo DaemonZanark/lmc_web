@@ -20,7 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/devenir-membre', [DemandesProfileController::class, 'create'])->name('demandes.create');
     Route::post('/devenir-membre', [DemandesProfileController::class, 'store'])->name('demandes.store');
-    Route::get('/mes-demandes', [DemandesProfileController::class, 'mesDemandes'])->name('demandes.mes_demandes');
+    Route::get('/mes-demandes', [DemandesProfileController::class, 'mesDemandes'])->name('demandes.mes-demandes');
 });
 
 Route::get('/about', [OtherController::class, 'about'])->name('about');
