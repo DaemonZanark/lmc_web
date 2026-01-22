@@ -8,7 +8,9 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Env;
 
 class NewDemandeProfil extends Mailable
 {
@@ -17,18 +19,20 @@ class NewDemandeProfil extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct(public DemandesProfile $demandeProfil)
+    public DemandesProfile $demande;
+    public function __construct(DemandesProfile $demande)
     {
-
+        $this->demande = $demande;
     }
 
-    /**
-     * Get the message envelope.
-     */
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Nouvelle demande de profil - ' . ucfirst($this->demandeProfil->type_profil),
+            from: new Address(
+                $this->demande->user->email,
+                $this->demande->user->first_name . ' ' . $this->demande->user->last_name
+            ),
+            subject: 'Nouvelle demande de profil - ' . ucfirst($this->demande->type_profil),
         );
     }
 
@@ -39,6 +43,7 @@ class NewDemandeProfil extends Mailable
     {
         return new Content(
             view: 'emails.new_demande_profil',
+            with: [ 'demande' => $this->demande]
         );
     }
 

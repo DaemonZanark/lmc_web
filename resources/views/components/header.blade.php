@@ -148,7 +148,7 @@
                             Faire une demande
                         </a>                        
                         
-                        <a href="{{ route('demandes.mes_demandes') }}"
+                        <a href="{{ route('demandes.mes-demandes') }}"
                         class="block px-4 py-2 text-sm hover:bg-red-100">
                             Mes demandes
                         </a>
