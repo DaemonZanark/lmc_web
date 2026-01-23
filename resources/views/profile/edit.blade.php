@@ -1,9 +1,16 @@
-<x-app-layout>
+<x-app-layout bodyClass="bg-[#0E1016]">
     @section('without-loader', false)
-
+    {{-- BACKGROUND EFFECTS --}}
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#008DD5]/40 blur-3xl"></div>
+        <div class="absolute right-0 top-20 h-[28rem] w-[28rem] rounded-full bg-[#F56476]/40 blur-3xl"></div>
+        <div class="absolute inset-0 opacity-15 mix-blend-soft-light"
+            style="background-image: radial-gradient(circle at 0 0,#EBCBC2 0,transparent 55%), radial-gradient(circle at 100% 100%,#F56476 0,transparent 55%);">
+        </div>
+    </div>
 
     <x-slot name="header">
-        <h1 class="text-2xl font-semibold text-[#373f51]">
+        <h1 class="text-2xl font-semibold text-[#ffffff]">
             Mon profil
         </h1>
     </x-slot>
