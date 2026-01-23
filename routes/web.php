@@ -1,14 +1,15 @@
 <?php
 
-use App\Http\Controllers\OtherController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Web\EventController;
+use App\Http\Controllers\Web\OtherController;
 use App\Http\Controllers\Web\HomeController;
-use App\Http\Controllers\Web\ProgrammationController;
+use Symfony\Contracts\EventDispatcher\Event;
 use App\Http\Controllers\Web\ProfileController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\TicketShopController;
+use App\Http\Controllers\Web\ProgrammationController;
 use App\Http\Controllers\Web\DemandesProfileController;
-use Illuminate\Support\Facades\Route;
-use Symfony\Contracts\EventDispatcher\Event;
 
 Route::get('/', [HomeController::class, 'index'])->name('welcome');
 
@@ -23,6 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/mes-demandes', [DemandesProfileController::class, 'mesDemandes'])->name('demandes.mes-demandes');
 });
 
+Route::get('/actu', [EventController::class, 'actu'])->name('actu');
 Route::get('/about', [OtherController::class, 'about'])->name('about');
 Route::get('/contact', [OtherController::class, 'contact'])->name('contact');
 Route::get('/CGU', [OtherController::class, 'CGU'])->name('CGU');
