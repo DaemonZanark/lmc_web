@@ -54,13 +54,6 @@
 
     {{-- Footer --}}
     <div class="flex items-center justify-between pt-4 border-t border-white/10">
-        {{-- 
-        @if($manifestation->theme_festival)
-            <span class="text-xs text-[#008DD5]">
-                {{ $manifestation->theme_festival->libelletheme }}
-            </span>
-        @endif 
-        --}}
         
         <span class="text-sm text-white/70 group-hover:text-[#008DD5] transition">
             Voir détails →

@@ -41,7 +41,6 @@ class ProgrammationController extends Controller
             }
         }
 
-        // ✅ UTILISER paginate() au lieu de get()
         $manifestations = $query->paginate(12);
 
         return view('programmation.index', compact('manifestations'));
@@ -57,13 +56,15 @@ class ProgrammationController extends Controller
             'atelier.seance_ateliers.animers.animateur',
             'atelier.animateurs',
             'conference.intervenants',
+            'exposition',
             'exposition.artistes',
+            'visers.type_public',
             'avis' => function ($query) {
                 $query->where('idetat', 1)
-                    ->orderBy('idavis', 'desc')  // ✅ Tri par ID
+                    ->orderBy('idavis', 'desc')  
                     ->limit(10);
             }
-        ]);
+        ]);    
 
         return view('programmation.show', compact('manifestation'));
     }

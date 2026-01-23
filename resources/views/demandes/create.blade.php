@@ -50,6 +50,7 @@
                                 <option value="intervenant" {{ old('type_profil') === 'intervenant' ? 'selected' : '' }}>Intervenant</option>
                                 <option value="artiste" {{ old('type_profil') === 'artiste' ? 'selected' : '' }}>Artiste</option>
                                 <option value="animateur" {{ old('type_profil') === 'animateur' ? 'selected' : '' }}>Animateur</option>
+                                <option value="sponsor" {{ old('type_profil') === 'sponsor' ? 'selected' : '' }}>Sponsor</option>
                             </select>
                             <x-input-error class="mt-2" :messages="$errors->get('type_profil')" />
                         </div>
