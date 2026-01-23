@@ -29,7 +29,7 @@ class DemandesProfileController extends Controller
             return back()->with('error', 'Vous avez déjà une demande en attente de traitement');
         }
         $validated = $request->validate([
-            'type_profil' => 'required|in:intervenant,artiste,animateur',
+            'type_profil' => 'required|in:intervenant,artiste,animateur,sponsor',
             'motivation' => 'required|string|min:50|max:1000',
             'experience' => 'nullable|string|max:1000',
         ], [
