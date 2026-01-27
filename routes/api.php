@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\ProgrammationApiController;
+
 use App\Http\Controllers\Api\TestController;
 
 Route::get('/user', function (Request $request) {
@@ -22,5 +23,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthApiController::class, 'me']);
 });
 
-Route::get('/programmation', [ProgrammationApiController::class, 'index']);
-Route::get('/programmation/{manifestation}', [ProgrammationApiController::class, 'show']);
+Route::get('/programmation', [ProgrammationApiController::class, 'index'])->name('api.programmation.index');
+Route::get('/programmation/{manifestation}', [ProgrammationApiController::class, 'show'])->name('api.programmation.show');
