@@ -12,6 +12,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Laravel\Sanctum\HasApiTokens;
 
 /**
  * Class User
@@ -46,6 +47,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Authenticatable implements AuthenticatableContract
 {
 	use Notifiable;
+	use HasApiTokens;
 	protected $table = 'users';
 
 	protected $casts = [
@@ -96,7 +98,6 @@ class User extends Authenticatable implements AuthenticatableContract
 
 		return 'Pas de rôle attribué';
 	}
-
 
 	public function pay()
 	{

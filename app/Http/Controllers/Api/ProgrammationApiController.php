@@ -2,47 +2,56 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
+use App\Models\Manifestation;
 use Illuminate\Http\Request;
 
-class ProgrammationApiController
+class ProgrammationApiController 
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $query = Manifestation::query()
+            ->with(['lieux', 'theme_festival'])
+            ->orderBy('datedebut', 'asc');
+
+
+        if ($type = $request->query('type')) {
+            if (in_array($type, ['concert', 'atelier', 'conference', 'exposition'])) {
+                $query->whereHas($type);
+            }
+        }
+
+     
+        if ($from = $request->query('from')) {
+            $query->whereDate('datedebut', '>=', $from);
+        }
+        if ($to = $request->query('to')) {
+            $query->whereDate('datedebut', '<=', $to);
+        }
+
+        $manifestations = $query->paginate(20);
+
+        return response()->json($manifestations);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function show(Manifestation $manifestation)
     {
-        //
-    }
+        $manifestation->load([
+            'lieux',
+            'theme_festival',
+            'concert.artistes',
+            'atelier.seance_ateliers.animers.animateur',
+            'atelier.animateurs',
+            'conference.intervenants',
+            'exposition.artistes',
+            'visers.type_public',
+            'avis' => function ($query) {
+                $query->where('idetat', 1)
+                    ->orderBy('idavis', 'desc')
+                    ->limit(10);
+            },
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return response()->json($manifestation);
     }
 }
