@@ -10,6 +10,8 @@ use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\TicketShopController;
 use App\Http\Controllers\Web\ProgrammationController;
 use App\Http\Controllers\Web\DemandesProfileController;
+use App\Http\Controllers\Web\ReservationController;
+use App\Models\Reservation;
 
 Route::get('/', [HomeController::class, 'index'])->name('welcome');
 
@@ -22,6 +24,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/devenir-membre', [DemandesProfileController::class, 'create'])->name('demandes.create');
     Route::post('/devenir-membre', [DemandesProfileController::class, 'store'])->name('demandes.store');
     Route::get('/mes-demandes', [DemandesProfileController::class, 'mesDemandes'])->name('demandes.mes-demandes');
+    Route::get('/mes-reservations', [ReservationController::class, 'index'])->name('reservations.index');
+    Route::get('/programme/{manifestation}/reservations', [ReservationController::class, 'create'])->name('reservations.create');
+    Route::post('/programmation/{manifestation}/reservation', [ReservationController::class, 'store'])->name('reservations.store');
 });
 
 Route::get('/actu', [EventController::class, 'actu'])->name('actu');
