@@ -25,6 +25,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/actu', [EventController::class, 'actu'])->name('actu');
+Route::get('/lieux', [EventController::class, 'lieux'])->name('lieux');
 Route::get('/about', [OtherController::class, 'about'])->name('about');
 Route::get('/contact', [OtherController::class, 'contact'])->name('contact');
 Route::get('/CGU', [OtherController::class, 'CGU'])->name('CGU');

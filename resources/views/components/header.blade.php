@@ -48,9 +48,9 @@
                     <a href="{{ route('programmation.index') }}" class="block px-4 py-2 text-sm hover:bg-red-100">
                         Agenda des festivals
                     </a>
-                    <a href="#"
+                    <a href="{{ route('lieux') }}"
                     class="block px-4 py-2 text-sm hover:bg-red-100">
-                        Événements à venir
+                        Lieux et accès
                     </a>
                     <a href="#"
                     class="block px-4 py-2 text-sm hover:bg-red-100">
