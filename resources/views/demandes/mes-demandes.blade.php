@@ -62,7 +62,7 @@
                                         Envoyée le
                                         {{ optional($demande->date_demande ?? $demande->created_at)->format('d/m/Y H:i') }}
                                     </div>
-                                    <p class="mt-3 text-sm text-white/80 line-clamp-2">
+                                    <p class="mt-3 text-sm text-white/80 break-all">
                                         {{ $demande->motivation }}
                                     </p>
                                 </div>
