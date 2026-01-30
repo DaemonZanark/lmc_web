@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Mail\NewDemandeProfil;
 use App\Models\DemandesProfile;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -15,6 +16,7 @@ class DemandesProfileController extends Controller
         $demandeEnAttente = DemandesProfile::where('iduser', Auth::id())
             ->where('statut', 'en_attente')
             ->first();
+
         return view('demandes.create', compact('demandeEnAttente'));
     }
 
@@ -49,13 +51,18 @@ class DemandesProfileController extends Controller
             'date_demande' => now(),
         ]);
         // Envoyer l'email de notification
+        $adminEmails = User::where('is_admin', 1)
+            ->pluck('email')
+            ->toArray();
+            
         try {
-            Mail::to(config('mail.admin_email'))
+            Mail::to($adminEmails)
                 ->send(new NewDemandeProfil($demande));
         } catch (\Exception $e) {
             // Log l'erreur mais ne bloque pas la demande
-            logger()->error('Erreur envoi email demande profil: ' . $e->getMessage());
+            logger()->error('Erreur envoi email demande profil: '.$e->getMessage());
         }
+
         return redirect()->route('demandes.mes-demandes')
             ->with('success', 'Votre demande a été envoyée avec succès ! Vous recevrez une notification par email une fois qu\'elle aura été traitée.');
 
@@ -66,6 +73,7 @@ class DemandesProfileController extends Controller
         $demandes = DemandesProfile::where('iduser', Auth::id())
             ->orderBy('date_demande', 'desc')
             ->get();
+
         return view('demandes.mes-demandes', compact('demandes'));
 
     }
