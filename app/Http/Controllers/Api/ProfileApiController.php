@@ -98,5 +98,6 @@ class ProfileApiController
             'photo_url' => Storage::url($path),
             'user' => $user
         ]);
+        
     }
 }
