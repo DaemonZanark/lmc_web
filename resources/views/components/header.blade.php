@@ -41,7 +41,7 @@
                     x-transition
                     class="absolute left-0 mt-2 w-56 rounded-md bg-white text-gray-900 shadow-lg z-50"
                 >
-                    <a href="#"
+                    <a href="{{ route('actu') }}"
                     class="block px-4 py-2 text-sm hover:bg-red-100">
                         Actualités
                     </a>

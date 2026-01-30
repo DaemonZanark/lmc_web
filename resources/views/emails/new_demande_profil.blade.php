@@ -6,17 +6,33 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic&display=swap" rel="stylesheet">
     <style>
+        html {
+            display: flex;
+            height: 80%;
+            margin: 0;
+            padding: 0;
+        }
         body {
+            min-height: 100%;
+            height: 100%;
+            display: flex;
             font-family: 'BIZ UDPGothic', sans-serif;
             background-color: #0E1016;
             margin: 0;
             padding: 0;
             color: #F9FAFB;
+            justify-content: center;
+            align-items: center;            
         }
         .container {
-            max-width: 640px;
-            margin: 0 auto;
-            padding: 24px 16px;
+            width: 80vw;
+            height: 100%;
+            max-width: none;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            justify-items: center;
         }
         .card {
             background: #141824;
