@@ -17,8 +17,8 @@ class OtherController extends Controller
         return view('pages.contact');
     }
     
-    public function CGU()
+    public function cgu()
     {
-        return view('pages.CGU');
+        return view('pages.cgu');
     }
 }

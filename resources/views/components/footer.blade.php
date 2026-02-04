@@ -32,7 +32,7 @@
                     <a href="{{ route('programmation.index') }}" class="hover:text-white transition">Programmation</a>
                     <a href="{{ route('tickets.index') }}" class="hover:text-white transition">Billetterie</a>
                     <a href="{{ route('about') }}" class="hover:text-white transition">Infos pratiques</a>
-                    <a href="{{ route('CGU') }}" class="hover:text-white transition">CGU</a>
+                    <a href="{{ route('cgu') }}" class="hover:text-white transition">CGU</a>
                     <a href="{{ route('contact') }}" class="hover:text-white transition">Contact</a>
                 </nav>
             </div>
