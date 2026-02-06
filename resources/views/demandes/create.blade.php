@@ -47,10 +47,10 @@
                                        focus:border-[#008DD5] focus:ring-2 focus:ring-[#008DD5]/60 focus:outline-none px-3 py-2.5"
                             >
                                 <option value="" class="bg-[#0E1016]">-- Sélectionne un type de profil --</option>
-                                <option value="intervenant" {{ old('type_profil') === 'intervenant' ? 'selected' : '' }}>Intervenant</option>
-                                <option value="artiste" {{ old('type_profil') === 'artiste' ? 'selected' : '' }}>Artiste</option>
-                                <option value="animateur" {{ old('type_profil') === 'animateur' ? 'selected' : '' }}>Animateur</option>
-                                <option value="sponsor" {{ old('type_profil') === 'sponsor' ? 'selected' : '' }}>Sponsor</option>
+                                <option value="intervenant" {{ old('type_profil') === 'Intervenant' ? 'selected' : '' }}>Intervenant</option>
+                                <option value="artiste" {{ old('type_profil') === 'Artiste' ? 'selected' : '' }}>Artiste</option>
+                                <option value="animateur" {{ old('type_profil') === 'Animateur' ? 'selected' : '' }}>Animateur</option>
+                                <option value="sponsor" {{ old('type_profil') === 'Sponsor' ? 'selected' : '' }}>Sponsor</option>
                             </select>
                             <x-input-error class="mt-2" :messages="$errors->get('type_profil')" />
                         </div>

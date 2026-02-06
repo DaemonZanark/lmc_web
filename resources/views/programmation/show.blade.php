@@ -1,7 +1,7 @@
 <x-guest-layout bodyClass="bg-[#0E1016]">
     <main class="min-h-screen text-white">
 
-        
+
         <section class="relative h-[320px] md:h-[420px] lg:h-[480px] w-full ">
             @if($manifestation->afficheurl)
                 <img
@@ -50,12 +50,12 @@
             </div>
         </section>
 
-        
+
         <section class="relative pb-24">
             <div class="container mx-auto px-4">
                 <div class="max-w-5xl mx-auto -mt-16 md:-mt-24 space-y-10">
 
-                    
+
                     <div class="bg-[#0E1016]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 md:p-8 shadow-2xl shadow-black/60">
                         <div class="flex flex-wrap items-center gap-3 mb-4">
                             @if($type)
@@ -133,16 +133,16 @@
                                             <p class="text-white/70">{{ $manifestation->concert->duree }} minutes</p>
                                         </div>
                                     </div>
-                                
+
                                 @else
                                     <div class="flex items-center flex-col">
                                         <div class="mt-20">
                                             <p class="text-gray-500 font-semibold text-xl">A venir...</p>
                                         </div>
                                     </div>
-                                    
+
                                 @endif
-            
+
                             </div>
                         </div>
 
@@ -261,7 +261,7 @@
                         </div>
                     @endif
 
-             
+
                     @if($manifestation->atelier && $manifestation->atelier->seance_ateliers && $manifestation->atelier->seance_ateliers->count() > 0)
                         @php
                             $animateurs = collect();
@@ -302,7 +302,7 @@
                         @endif
                     @endif
 
-             
+
                     @if($manifestation->conference && $manifestation->conference->intervenants && $manifestation->conference->intervenants->count() > 0)
                         <div class="bg-[#1B1F2A]/70 backdrop-blur-md rounded-2xl border border-white/10 p-8 shadow-xl shadow-black/40">
                             <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
@@ -354,7 +354,7 @@
                         </div>
                     @endif
 
-               
+
                     @if($manifestation->conference && $manifestation->conference->sujet)
                         <div class="bg-[#1B1F2A]/70 backdrop-blur-md rounded-2xl border border-white/10 p-6 shadow-xl shadow-black/40">
                             <h3 class="font-semibold mb-2 flex items-center gap-2">
@@ -366,7 +366,7 @@
                             <p class="text-white/70">{{ $manifestation->conference->sujet }}</p>
                         </div>
                     @endif
-          
+
                     @if($manifestation->avis)
                         <div class="bg-[#1B1F2A]/70 backdrop-blur-md rounded-2xl border border-white/10 p-8 shadow-xl shadow-black/40">
                             <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
@@ -410,7 +410,7 @@
                         </p>
                         @auth
                             @if($manifestation->placerestante && $manifestation->placerestante > 0)
-                                <a href="#"
+                                <a href="{{ route('reservations.create', $manifestation) }}"
                                    class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#008DD5] to-[#E43F6F] rounded-full text-white font-semibold hover:scale-105 transition-transform shadow-lg shadow-[#008DD5]/30">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>

@@ -16,7 +16,7 @@ use Laravel\Sanctum\HasApiTokens;
 
 /**
  * Class User
- * 
+ *
  * @property int $id
  * @property string|null $name
  * @property string $first_name
@@ -32,13 +32,14 @@ use Laravel\Sanctum\HasApiTokens;
  * @property string|null $remember_token
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * 
+ *
  * @property Pay|null $pay
  * @property Animateur|null $animateur
  * @property Artiste|null $artiste
  * @property Collection|Avi[] $avis
  * @property Collection|DemandesProfile[] $demandes_profiles
  * @property Intervenant|null $intervenant
+ * @property Collection|Panier[] $paniers
  * @property Collection|Reservation[] $reservations
  * @property Staff|null $staff
  *
@@ -71,12 +72,10 @@ class User extends Authenticatable implements AuthenticatableContract
 		'idpays',
 		'zip',
 		'password',
-		'id_admin',
-		'remember_token',
-		'profile_photo'
+		'profile_photo',
+		'is_admin',
+		'remember_token'
 	];
-
-	// App\Models\User.php
 
 	public function getUserRole(): string
 	{
@@ -127,6 +126,11 @@ class User extends Authenticatable implements AuthenticatableContract
 	public function intervenant()
 	{
 		return $this->hasOne(Intervenant::class, 'iduser');
+	}
+
+	public function paniers()
+	{
+		return $this->hasMany(Panier::class, 'iduser');
 	}
 
 	public function reservations()

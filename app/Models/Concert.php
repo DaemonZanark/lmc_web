@@ -6,13 +6,12 @@
 
 namespace App\Models;
 
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class Concert
- * 
+ *
  * @property int $idmanifestation
  * @property string $nom
  * @property Carbon|null $datedebut
@@ -24,7 +23,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int|null $placerestante
  * @property Carbon|null $datefin
  * @property int $duree
- * 
+ *
  * @property Manifestation $manifestation
  * @property Collection|SeProduire[] $se_produires
  *
@@ -80,5 +79,5 @@ class Concert extends Model
 			'iduser'
 		)->select('artistes.*');
 	}
-	
+
 }
