@@ -34,7 +34,7 @@
                                 Terres de légendes,<br class="hidden sm:block">
                                 <span class="text-[#F56476]">entre racines</span> et futur.
                             @endif
-                            
+
                         </h1>
 
                         <p class="text-sm sm:text-base text-[#EBCBC2] max-w-xl mb-6">
@@ -48,7 +48,7 @@
                                 Voir la programmation
                             </a>
 
-                            <a href="#"
+                            <a href="{{route('panier.index')}}"
                             class="inline-flex items-center justify-center rounded-full border border-[#F56476] px-6 py-2.5 text-sm font-medium text-[#F56476] hover:bg-[#F56476] hover:text-white transition">
                                 Billetterie
                             </a>
@@ -56,7 +56,7 @@
                             <div class="flex items-center gap-2 text-[13px] text-[#EBCBC2]">
                                 <ion-icon name="qr-code-outline" class="w-4 h-4"></ion-icon>
                                 <span>Billets dématérialisés & QR code</span>
-                            </div> 
+                            </div>
                         </div>
 
                         {{-- mini stats --}}
@@ -105,8 +105,8 @@
                                             </span>
                                         </div>
                                         <p class="text-xs text-[#EBCBC2]">
-                                            {{ $concertOuverture->lieux->nom ?? 'Lieu à confirmer' }} • 
-                                            {{ $concertOuverture->datedebut?->format('H\hi') }} — 
+                                            {{ $concertOuverture->lieux->nom ?? 'Lieu à confirmer' }} •
+                                            {{ $concertOuverture->datedebut?->format('H\hi') }} —
                                             {{ $concertOuverture->resume ?? 'Immersion sonore entre mythes anciens et beats futuristes.' }}
                                         </p>
                                     </div>
