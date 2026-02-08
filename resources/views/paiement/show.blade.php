@@ -133,18 +133,25 @@
                                 <ion-icon name="business-outline" class="w-4 h-4 text-white/40"></ion-icon>
                                 <select
                                     name="bank"
-                                    class="bg-transparent border-none text-black outline-none text-xs w-full"
+                                    class="bg-transparent border-none outline-none text-xs w-full text-white/80"
                                 >
-                                    <option value="">Sélectionnez une banque</option>
-                                    <option value="banque_legendes" @selected(old('bank') === 'banque_legendes')>Banque des Légendes</option>
-                                    <option value="banque_demo" @selected(old('bank') === 'banque_demo')>Banque de démo</option>
-                                    <option value="banque_internationale" @selected(old('bank') === 'banque_internationale')>Banque internationale</option>
+                                    <option value="" class="bg-[#1B1F2A] text-white/80">Sélectionnez une banque</option>
+                                    <option value="banque_legendes" class="bg-[#1B1F2A] text-white/80" @selected(old('bank') === 'banque_legendes')>
+                                        Banque des Légendes
+                                    </option>
+                                    <option value="banque_demo" class="bg-[#1B1F2A] text-white/80" @selected(old('bank') === 'banque_demo')>
+                                        Banque de démo
+                                    </option>
+                                    <option value="banque_internationale" class="bg-[#1B1F2A] text-white/80" @selected(old('bank') === 'banque_internationale')>
+                                        Banque internationale
+                                    </option>
                                 </select>
                             </div>
                             @error('bank')
                             <p class="text-[11px] text-red-400 mt-1">{{ $message }}</p>
                             @enderror
                         </div>
+
                     </div>
 
                     {{-- Numéro + expirations + CVC --}}
@@ -157,11 +164,12 @@
                                 <input
                                     type="text"
                                     name="card_number"
+                                    id="card-number-input"
                                     inputmode="numeric"
                                     autocomplete="off"
                                     placeholder="4242 4242 4242 4242"
                                     value="{{ old('card_number') }}"
-                                    class="bg-transparent border-none outline-none text-xs w-full"
+                                    class="bg-transparent border-none outline-none text-xs w-full tracking-widest"
                                 >
                             </div>
                             @error('card_number')
@@ -219,16 +227,61 @@
                             Retour au panier
                         </a>
 
-                        <button type="submit"
-                                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#008DD5] to-[#F56476] text-sm font-semibold shadow-lg shadow-[#008DD5]/30 hover:scale-105 transition-transform">
-                            <ion-icon name="checkmark-circle-outline" class="w-5 h-5"></ion-icon>
-                            Confirmer le paiement
-                        </button>
+                        <div class="flex flex-wrap items-center gap-2 justify-end">
+
+                            {{-- Confirmer le paiement --}}
+                            <button type="submit"
+                                    class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#008DD5] to-[#F56476] text-sm font-semibold shadow-lg shadow-[#008DD5]/30 hover:scale-105 transition-transform">
+                                <ion-icon name="checkmark-circle-outline" class="w-5 h-5"></ion-icon>
+                                Confirmer le paiement
+                            </button>
+                        </div>
                     </div>
                 </form>
+                <div class="mt-3 flex justify-end">
+                    <form action="{{ route('paiement.annuler') }}" method="POST">
+                        @csrf
+                        <button type="submit"
+                                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0E1016] border border-red-500/50 text-[11px] text-red-300 hover:bg-red-500/10 transition">
+                            <ion-icon name="close-circle-outline" class="w-4 h-4"></ion-icon>
+                            Annuler le paiement
+                        </button>
+                    </form>
+                </div>
+
             </section>
 
         </div>
     </main>
+    @push('scripts')
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const cardInput = document.getElementById('card-number-input');
+                const preview = document.getElementById('card-number-preview');
+
+                if (!cardInput) return;
+
+                const formatCardNumber = (value) => {
+                    const digits = value.replace(/\D/g, '').slice(0, 16);
+                    return digits.replace(/(.{4})/g, '$1 ').trim();
+                };
+
+                const maskCardNumber = (value) => {
+                    const digits = value.replace(/\D/g, '').slice(0, 16);
+                    if (!digits.length) return '•••• •••• •••• ••••';
+
+                    const visible = digits.slice(-4);
+                    const masked = '•••• •••• •••• ' + visible.padStart(4, '•');
+                    return masked.replace(/(.{4})/g, '$1 ').trim();
+                };
+
+                cardInput.addEventListener('input', (e) => {
+                    const formatted = formatCardNumber(e.target.value);
+                    e.target.value = formatted;
+                    preview.textContent = maskCardNumber(formatted);
+                });
+            });
+        </script>
+    @endpush
 
 </x-app-layout>

@@ -37,6 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/panier/checkout', [PanierController::class, 'checkout'])->name('panier.checkout');
     Route::get('/paiement', [PaiementController::class, 'show'])->name('paiement.show');
     Route::post('/paiement/confirmer', [PaiementController::class, 'confirmer'])->name('paiement.confirmer');
+    Route::post('/paiement/annuler', [PaiementController::class, 'annuler'])->name('paiement.annuler');
 });
 
 Route::get('/actu', [EventController::class, 'actu'])->name('actu');
