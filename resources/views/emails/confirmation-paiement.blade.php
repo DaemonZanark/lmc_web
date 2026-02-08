@@ -71,7 +71,7 @@
                         </p>
 
                         <p style="margin:12px 0 0 0;font-size:13px;color:#9CA3AF;">
-                            Merci pour votre confiance et à très bientôt à la Ligue Marc Cavy ! 🎧
+                            Merci pour votre confiance et à très bientôt ! 🎧
                         </p>
                     </td>
                 </tr>
@@ -80,7 +80,7 @@
                 <tr>
                     <td style="padding:16px 24px 20px 24px;border-top:1px solid #262A3A;color:#6B7280;font-size:11px;text-align:center;">
                         Ceci est un email automatique, merci de ne pas y répondre.<br>
-                        &copy; {{ date('Y') }} Ligue Marc Cavy. Tous droits réservés.
+                        &copy; {{ date('Y') }} Festival Cale Son. Tous droits réservés.
                     </td>
                 </tr>
             </table>
