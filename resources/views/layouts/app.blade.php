@@ -69,7 +69,7 @@
                     if (timer) return;
                     timer = setTimeout(() => {
                         topbar.show();
-                    }, 200); // évite le flash sur les pages instantanées
+                    }, 150); // évite le flash sur les pages instantanées
                 };
 
                 const stop = () => {
