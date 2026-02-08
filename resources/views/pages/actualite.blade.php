@@ -21,6 +21,7 @@
                     <article class="group relative overflow-hidden border border-white/10 bg-[#0E1016] transition">
                         {{-- IMAGE --}}
                         <div class="relative h-56 overflow-hidden">
+                            {{-- A enlever --}}
                             <img src="https://via.placeholder.com/600x400" alt="Actualité"
                                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
 
