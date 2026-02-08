@@ -116,5 +116,6 @@ return [
     ],
 
     'admin_email' => env('MAIL_ADMIN_EMAIL'),
+    'contact_address' => env('MAIL_CONTACT_ADDRESS', 'contact@festival-caleson.com'),
 
 ];
