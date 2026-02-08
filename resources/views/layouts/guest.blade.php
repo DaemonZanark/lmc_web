@@ -46,9 +46,9 @@
     <script>
         topbar.config({
             barColors: {
-                '0':   '#008DD5',
-                '0.5': '#F56476',
-                '1.0': '#EBCBC2',
+                '0':   '#008DD5', // bleu
+                '0.5': '#F56476', // rose
+                '1.0': '#EBCBC2', // beige
             },
             barThickness: 3,
             shadowBlur: 8,
@@ -56,43 +56,29 @@
 
         (function () {
             let timer = null;
-            let startedAt = null;
-            const MIN_VISIBLE = 400; // durée minimale visible en ms
 
             const start = () => {
                 if (timer) return;
-                startedAt = Date.now();
                 timer = setTimeout(() => {
                     topbar.show();
-                }, 150); // délai avant apparition
+                }, 200); // évite le flash sur les pages instantanées
             };
 
             const stop = () => {
-                const finish = () => {
-                    clearTimeout(timer);
-                    timer = null;
-                    topbar.hide();
-                };
-
                 if (!timer) {
-                    // barre déjà affichée
-                    const elapsed = Date.now() - (startedAt || Date.now());
-                    const remaining = MIN_VISIBLE - elapsed;
-                    if (remaining > 0) {
-                        setTimeout(finish, remaining);
-                    } else {
-                        finish();
-                    }
-                } else {
-                    // chargement ultra rapide, la barre n'est peut‑être pas encore visible
-                    clearTimeout(timer);
-                    timer = null;
-                    // on ne montre rien dans ce cas
+                    // si déjà visible (navigation longue), on cache direct
+                    topbar.hide();
+                    return;
                 }
+                clearTimeout(timer);
+                timer = null;
+                topbar.hide();
             };
 
+            // Quand la page est complètement chargée
             window.addEventListener('load', stop);
 
+            // Navigation via clic sur lien
             document.addEventListener('click', (e) => {
                 const link = e.target.closest('a');
                 if (!link) return;
@@ -108,6 +94,7 @@
                 }
             });
 
+            // Retour arrière (page depuis cache)
             window.addEventListener('pageshow', (event) => {
                 if (event.persisted) {
                     stop();
@@ -115,7 +102,6 @@
             });
         })();
     </script>
-
     @stack('scripts')
 </body>
 </html>
