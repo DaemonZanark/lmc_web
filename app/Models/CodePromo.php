@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $codepromo
  * 
  * @property Sponsor $sponsor
+ * @property Collection|Panier[] $paniers
  * @property Collection|Reservation[] $reservations
  *
  * @package App\Models
@@ -42,6 +43,11 @@ class CodePromo extends Model
 	public function sponsor()
 	{
 		return $this->belongsTo(Sponsor::class, 'idsponsor');
+	}
+
+	public function paniers()
+	{
+		return $this->hasMany(Panier::class, 'idcodepromo');
 	}
 
 	public function reservations()

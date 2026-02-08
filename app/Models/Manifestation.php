@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $description
  * @property string|null $resume
  * @property bool|null $payante
+ * @property float|null $montant
  * @property string|null $afficheurl
  * 
  * @property Lieux $lieux
@@ -33,6 +34,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property Concert|null $concert
  * @property Conference|null $conference
  * @property Exposition|null $exposition
+ * @property Collection|PanierManif[] $panier_manifs
  * @property Collection|Reservation[] $reservations
  * @property Collection|Travailler[] $travaillers
  * @property Collection|Viser[] $visers
@@ -52,7 +54,8 @@ class Manifestation extends Model
 		'datefin' => 'datetime',
 		'capacitemax' => 'int',
 		'placerestante' => 'int',
-		'payante' => 'bool'
+		'payante' => 'bool',
+		'montant' => 'float'
 	];
 
 	protected $fillable = [
@@ -66,6 +69,7 @@ class Manifestation extends Model
 		'description',
 		'resume',
 		'payante',
+		'montant',
 		'afficheurl'
 	];
 
@@ -102,6 +106,11 @@ class Manifestation extends Model
 	public function exposition()
 	{
 		return $this->hasOne(Exposition::class, 'idmanifestation');
+	}
+
+	public function panier_manifs()
+	{
+		return $this->hasMany(PanierManif::class, 'idmanifestation');
 	}
 
 	public function reservations()

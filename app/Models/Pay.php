@@ -11,10 +11,10 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class Pay
- * 
+ *
  * @property int $idpays
  * @property string $nompays
- * 
+ *
  * @property Collection|User[] $users
  *
  * @package App\Models
@@ -51,21 +51,21 @@ class Pay extends Model
             'Norvège' => 'no',
             'Danemark' => 'dk',
             'Finlande' => 'fi',
-            
+
             // Amériques
             'Canada' => 'ca',
             'États-Unis' => 'us',
             'Mexique' => 'mx',
             'Brésil' => 'br',
             'Argentine' => 'ar',
-            
+
             // Afrique
             'Maroc' => 'ma',
             'Algérie' => 'dz',
             'Tunisie' => 'tn',
             'Sénégal' => 'sn',
             'Côte d\'Ivoire' => 'ci',
-            
+
             // Asie
             'Japon' => 'jp',
             'Chine' => 'cn',

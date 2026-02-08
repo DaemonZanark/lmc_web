@@ -19,7 +19,6 @@ use Illuminate\Database\Eloquent\Model;
  * @property int|null $idcodepromo
  * @property int $iduser
  * @property int $nbplacesreservees
- * @property float|null $montant
  * @property Carbon|null $datereservation
  * @property Carbon|null $datepaiement
  * 
@@ -43,7 +42,6 @@ class Reservation extends Model
 		'idcodepromo' => 'int',
 		'iduser' => 'int',
 		'nbplacesreservees' => 'int',
-		'montant' => 'float',
 		'datereservation' => 'datetime',
 		'datepaiement' => 'datetime'
 	];
@@ -54,7 +52,6 @@ class Reservation extends Model
 		'idcodepromo',
 		'iduser',
 		'nbplacesreservees',
-		'montant',
 		'datereservation',
 		'datepaiement'
 	];

@@ -11,17 +11,9 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class Atelier
- * 
+ *
  * @property int $idmanifestation
- * @property string $nom
- * @property Carbon|null $datedebut
- * @property string $capacitemax
- * @property string $description
- * @property bool|null $payante
- * @property string|null $afficheurl
- * @property string|null $resume
- * @property int|null $placerestante
- * @property Carbon|null $datefin
+ *
  * @property Manifestation $manifestation
  * @property Collection|SeanceAtelier[] $seance_ateliers
  *

@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Web\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
 
-class ProfileApiController 
+class ProfileApiController
 {
     public function show(Request $request)
     {
@@ -98,6 +98,5 @@ class ProfileApiController
             'photo_url' => Storage::url($path),
             'user' => $user
         ]);
-        
     }
 }

@@ -1,7 +1,7 @@
 @props(['loginUrl' => route('dashboard')])
 
 <header class="w-full bg-[#373f51] text-white">
-    
+
     <div class="mx-auto flex h-20 max-w-max items-center justify-between px-8">
         {{-- Logo --}}
         <div class="flex items-center mx-4">
@@ -10,17 +10,17 @@
                     <a href="/">
                         <img src="{{ asset('assets/img/festival-cale-son-logo.png') }}" alt="Logo LMC">
                     </a>
-                    
+
                 </span>
             </div>
         </div>
         {{-- Nav centre --}}
         <nav class="flex items-center gap-20 text-sm">
-            
+
             <div>
-                <span><a href="/" class="hover:text-red-500">Accueil</a></span>
+                <span><a href="{{ route('welcome') }}" class="hover:text-red-500">Accueil</a></span>
             </div>
-            
+
             {{-- Festivals & Événements --}}
             <div x-data="{ open: false }" class="relative">
                 <button
@@ -47,43 +47,6 @@
                     </a>
                     <a href="{{ route('programmation.index') }}" class="block px-4 py-2 text-sm hover:bg-red-100">
                         Agenda des festivals
-                    </a>
-                    <a href="{{ route('lieux') }}"
-                    class="block px-4 py-2 text-sm hover:bg-red-100">
-                        Lieux et accès
-                    </a>
-                    <a href="#"
-                    class="block px-4 py-2 text-sm hover:bg-red-100">
-                        Archives
-                    </a>
-                </div>
-            </div>
-
-            {{-- Boutique --}}
-            <div x-data="{ open: false }" class="relative">
-                <button
-                    @click="open = !open"
-                    @click.outside="open = false"
-                    class="flex items-center gap-1 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-                >
-                    <span>Boutique</span>
-                    <span class="ms-1">
-                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
-                        </svg>
-                    </span>
-                </button>
-
-                <div
-                    x-show="open"
-                    x-transition
-                    class="absolute left-0 mt-2 w-48 rounded-md bg-white text-gray-900 shadow-lg z-50"
-                >
-                    <a href="/billets" class="block px-4 py-2 text-sm hover:bg-red-100">
-                        Billets
-                    </a>
-                    <a href="#" class="block px-4 py-2 text-sm hover:bg-red-100">
-                        Merchandising
                     </a>
                 </div>
             </div>
@@ -125,6 +88,7 @@
 
             {{-- Menu utilisateur connecté : profil + logout --}}
             @auth
+
                 <div x-data="{ open: false }" class="relative">
                     <button
                         @click="open = !open"
@@ -138,7 +102,7 @@
                             </svg>
                         </span>
                     </button>
-                    <div 
+                    <div
                         x-show="open"
                         x-transition
                         class="absolute left-0 mt-2 w-48 rounded-md bg-white text-gray-900 shadow-lg z-50"
@@ -146,8 +110,8 @@
                         <a href="{{ route('demandes.create') }}"
                         class="block px-4 py-2 text-sm hover:bg-red-100">
                             Faire une demande
-                        </a>                        
-                        
+                        </a>
+
                         <a href="{{ route('demandes.mes-demandes') }}"
                         class="block px-4 py-2 text-sm hover:bg-red-100">
                             Mes demandes
@@ -155,6 +119,20 @@
 
                     </div>
                 </div>
+
+                <div>
+                    <span><a href="{{ route('reservations.index') }}" class="hover:text-red-500">Mes réservations</a></span>
+                </div>
+
+                <div>
+
+                    <span>
+                        <a href="{{ route('panier.index')}}" class="border-gray-100">
+                            <ion-icon name="cart-outline" class="w-7 h-7"></ion-icon>
+                        </a>
+                    </span>
+                </div>
+
 
                 <div x-data="{ open: false }" class="relative">
                     <button
@@ -189,7 +167,7 @@
                         class="block px-4 py-2 text-sm hover:bg-red-100">
                             Mon espace
                         </a>
-                        
+
                         <a href="{{ route('profile.edit') }}"
                         class="block px-4 py-2 text-sm hover:bg-red-100">
                             Profil
@@ -212,7 +190,7 @@
         </nav>
 
 
-        
+
 
     </div>
 </header>
