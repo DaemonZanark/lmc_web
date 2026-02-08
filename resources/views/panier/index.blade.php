@@ -1,5 +1,4 @@
 <x-app-layout bodyClass="bg-[#0E1016]">
-    @section('without-loader', false)
 
     {{-- BACKGROUND EFFECTS --}}
     <div class="absolute inset-0 pointer-events-none">

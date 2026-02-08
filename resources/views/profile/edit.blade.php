@@ -1,5 +1,5 @@
 <x-app-layout bodyClass="bg-[#0E1016]">
-    @section('without-loader', false)
+
     {{-- BACKGROUND EFFECTS --}}
     <div class="absolute inset-0 pointer-events-none">
         <div class="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#008DD5]/40 blur-3xl"></div>

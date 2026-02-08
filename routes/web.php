@@ -44,6 +44,7 @@ Route::get('/actu', [EventController::class, 'actu'])->name('actu');
 Route::get('/lieux', [EventController::class, 'lieux'])->name('lieux');
 Route::get('/about', [OtherController::class, 'about'])->name('about');
 Route::get('/contact', [OtherController::class, 'contact'])->name('contact');
+Route::post('/contact/envoyer', [OtherController::class, 'envoyer'])->name('contact.envoyer');
 Route::get('/cgu', [OtherController::class, 'cgu'])->name('cgu');
 
 // Programmation Routes

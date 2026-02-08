@@ -63,7 +63,7 @@
                         Envoyer un message
                     </h2>
 
-                    <form method="POST" action="#" class="space-y-6">
+                    <form method="POST" action="{{ route('contact.envoyer') }}" class="space-y-6">
                         @csrf
 
                         <div class="grid gap-6 sm:grid-cols-2">
