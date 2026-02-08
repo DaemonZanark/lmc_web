@@ -8,6 +8,12 @@ use App\Models\Reservation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Panier;
+use App\Models\Billet;
+use App\Models\Etatbillet;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
+use Barryvdh\DomPDF\Facade\Pdf;
+use App\Mail\ConfirmationPaiementMail;
 
 class PaiementController extends Controller
 {
@@ -74,19 +80,73 @@ class PaiementController extends Controller
             'cvc'       => 'required|string|min:3|max:4',
         ]);
 
-
-        // Simulation de validation bancaire
+        // 1) Marquer les réservations comme payées
         Reservation::where('iduser', Auth::id())
             ->whereIn('idreservation', $ids)
             ->update([
                 'datepaiement' => now(),
             ]);
 
+        // Récupérer les réservations fraîchement payées
+        $reservations = Reservation::where('iduser', Auth::id())
+            ->whereIn('idreservation', $ids)
+            ->with(['manifestation', 'user'])
+            ->get();
+
+        if ($reservations->isEmpty()) {
+            $request->session()->forget('reservations_en_attente');
+
+            return redirect()
+                ->route('panier.index')
+                ->with('error', 'Aucune réservation trouvée pour ce paiement.');
+        }
+
+        $user = $reservations->first()->user;
+
+        // 2) Créer les billets (un billet par place)
+        $etatValide = Etatbillet::where('libelleetat', 'Valide')->first();
+
+        foreach ($reservations as $reservation) {
+            for ($i = 0; $i < $reservation->nbplacesreservees; $i++) {
+                Billet::create([
+                    'idreservation' => $reservation->idreservation,
+                    'idetatbillet'  => $etatValide->idetatbillet,
+                    'qrcode'        => Str::uuid()->toString(),
+                    'datescann'     => null,
+                ]);
+            }
+        }
+
+        // Récupérer tous les billets liés à ces réservations
+        $billets = Billet::whereIn('idreservation', $reservations->pluck('idreservation'))
+            ->with(['reservation.manifestation', 'reservation.user'])
+            ->get();
+
+        if (class_exists(\Debugbar::class)) {
+            \Debugbar::disable();
+        } // eviter les problèmes de génération PDF avec Debugbar activé
+        // 3) Générer le PDF des billets
+        $pdf = Pdf::loadView('pdf.billets', [
+            'user'    => $user,
+            'billets' => $billets,
+        ]);
+
+        $pdfContent = $pdf->output();
+
+        // 4) Envoyer l’email avec le PDF en pièce jointe
+        Mail::to($user->email)->send(
+            new ConfirmationPaiementMail($user, $reservations, $pdfContent)
+        );
+
+        // 5) Nettoyer la session
         $request->session()->forget('reservations_en_attente');
+
+
+
 
         return redirect()
             ->route('reservations.index')
-            ->with('success', 'Paiement confirmé. Vos réservations sont maintenant validées.');
+            ->with('success', 'Paiement confirmé. Vos billets ont été envoyés par email.');
     }
 
     public function annuler(Request $request)

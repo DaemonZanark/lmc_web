@@ -1,12 +1,12 @@
 <?php
-
-use Carbon\Traits\ToStringFormat;
+use App\Http\Controllers\Api\PasswordResetApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\ProgrammationApiController;
 use App\Http\Controllers\Api\ProfileApiController;
 use App\Http\Controllers\Api\DemandesProfilApiController;
+use App\Http\Controllers\Api\TicketController;
 use App\Http\Controllers\Api\TestController;
 
 Route::get('/user', function (Request $request) {
@@ -19,9 +19,14 @@ Route::get('ping', [TestController::class, 'ping']);
 Route::post('/register', [AuthApiController::class, 'register']);
 Route::post('/login',    [AuthApiController::class, 'login']);
 
+Route::post('password/forgot', [PasswordResetApiController::class, 'sendResetLinkEmail']);
+Route::post('password/reset', [PasswordResetApiController::class, 'reset']);
+
 Route::get('/programmation',           [ProgrammationApiController::class, 'index']);
 Route::get('/programmation/{manifestation}', [ProgrammationApiController::class, 'show']);
 
+Route::post('/tickets/validate', [TicketController::class, 'validateBillet']);
+Route::post('/tickets/show', [TicketController::class, 'showByQr']);
 
 Route::middleware('auth:sanctum')->group(function () {
 
@@ -35,4 +40,5 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/demandes-profil',      [DemandesProfilApiController::class, 'index']);
     Route::post('/demandes-profil',     [DemandesProfilApiController::class, 'store']);
+    Route::get('/my-tickets', [TicketController::class, 'myTickets']);
 });
