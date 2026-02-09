@@ -1,4 +1,16 @@
 <x-guest-layout bodyClass="bg-[#0E1016]">
+    @php
+        $groupedSponsors = $sponsors->groupBy(fn($s) => $s->rangs_sponsor->libellerang ?? 'Autres');
+
+        $badgeStyles = [
+            'Platine' => 'bg-gradient-to-r from-[#E5E4E2] to-[#F7F4F0] text-[#373F51]',
+            'Or'      => 'bg-gradient-to-r from-[#FFD700] to-[#F6E27A] text-[#373F51]',
+            'Argent'  => 'bg-gradient-to-r from-[#C0C0C0] to-[#E5E7EB] text-[#373F51]',
+            'Bronze'  => 'bg-gradient-to-r from-[#CD7F32] to-[#F4B183] text-[#373F51]',
+            'Autres'  => 'bg-[#EBCBC2]/80 text-[#373F51]',
+        ];
+    @endphp
+
     <main class="text-white">
         {{-- HERO FULLSCREEN --}}
         <section class="relative min-h-screen flex items-center">
@@ -310,42 +322,52 @@
                                 <h2 class="text-xl sm:text-2xl font-semibold text-[#373F51]">
                                     Partenaires & sponsors
                                 </h2>
-                                <p class="text-xs text-[#373F51]/70">
-                                    Niveaux Platine, Or, Argent et Bronze avec quotas de places offerts.
-                                </p>
                             </div>
 
                             <p class="text-sm text-[#373F51] mb-5">
                                 Les partenaires soutiennent le festival et bénéficient d’une présence sur l’ensemble des supports de communication.
                             </p>
 
-                            <div class="grid gap-4 md:grid-cols-4 text-xs text-[#373F51]">
-                                <div
-                                    class="h-20 rounded-xl border border-dashed border-[#373F51]/30 bg-white/80 flex flex-col items-center justify-center">
-                                    <p class="font-semibold text-[#373F51] mb-1">Platine</p>
-                                    <span class="text-[11px] text-[#373F51]/70">Logo sponsor</span>
+                            @if($sponsors->isEmpty())
+                                <p class="text-sm text-[#373F51]/70">
+                                    Les premiers partenaires seront annoncés prochainement.
+                                </p>
+                            @else
+                                <div class="space-y-4">
+                                    @foreach($groupedSponsors as $rang => $items)
+                                        <div class="rounded-2xl border border-[#373F51]/15 bg-white/90 px-4 py-4">
+                                            <div class="flex items-center justify-between gap-2 mb-3">
+                                                <div class="flex items-center gap-2">
+                                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold border border-[#373F51]/15
+                                                        {{ $badgeStyles[$rang] ?? $badgeStyles['Autres'] }}">
+                                                        {{ $rang }}
+                                                    </span>
+                                                </div>
+
+                                                <span class="text-[11px] text-[#373F51]/60">
+                                                    {{ $items->count() }} sponsor{{ $items->count() > 1 ? 's' : '' }}
+                                                </span>
+                                            </div>
+
+                                            <div class="flex flex-wrap gap-2">
+                                                @foreach($items as $sponsor)
+                                                    <div class="inline-flex items-center gap-2 rounded-full bg-[#EBCBC2]/40 px-3 py-1 text-[12px] text-[#373F51]">
+                                                        <span class="font-semibold">
+                                                            {{ $sponsor->nomsponsor }}
+                                                        </span>
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                    @endforeach
                                 </div>
-                                <div
-                                    class="h-20 rounded-xl border border-dashed border-[#373F51]/30 bg-white/80 flex flex-col items-center justify-center">
-                                    <p class="font-semibold text-[#373F51] mb-1">Or</p>
-                                    <span class="text-[11px] text-[#373F51]/70">Logo sponsor</span>
-                                </div>
-                                <div
-                                    class="h-20 rounded-xl border border-dashed border-[#373F51]/30 bg-white/80 flex flex-col items-center justify-center">
-                                    <p class="font-semibold text-[#373F51] mb-1">Argent</p>
-                                    <span class="text-[11px] text-[#373F51]/70">Logo sponsor</span>
-                                </div>
-                                <div
-                                    class="h-20 rounded-xl border border-dashed border-[#373F51]/30 bg-white/80 flex flex-col items-center justify-center">
-                                    <p class="font-semibold text-[#373F51] mb-1">Bronze</p>
-                                    <span class="text-[11px] text-[#373F51]/70">Logo sponsor</span>
-                                </div>
-                            </div>
+                            @endif
 
                             <p class="mt-5 text-xs text-[#373F51]/80">
                                 Vous souhaitez rejoindre l’aventure Cale Son ? Contactez l’équipe pour connaître les modalités de partenariat.
                             </p>
                         </div>
+
                     </div>
                 </div>
             </section>

@@ -11,12 +11,12 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class Sponsor
- * 
+ *
  * @property int $idsponsor
  * @property int|null $idrang
  * @property string $nomsponsor
  * @property float|null $montantinvesti
- * 
+ *
  * @property RangsSponsor|null $rangs_sponsor
  * @property Collection|CodePromo[] $code_promos
  * @property Collection|Sponsoriser[] $sponsorisers

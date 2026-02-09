@@ -11,11 +11,11 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class RangsSponsor
- * 
+ *
  * @property int $idrang
  * @property string $libellerang
  * @property int $quotaplaces
- * 
+ *
  * @property Collection|Sponsor[] $sponsors
  *
  * @package App\Models
