@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web;
 use App\Models\Manifestation;
+use App\Models\Sponsor;
 use App\Models\ThemeFestival;
 use Illuminate\Http\Request;
 
@@ -19,14 +20,23 @@ class HomeController extends Controller
             ->limit(3)
             ->get();
 
-            $themeActuel = ThemeFestival::where('annee', now()->format('Y'))->first();
-            
-            $concertOuverture = Manifestation::with(['lieux','concert.artistes', 'theme_festival'])
-                ->whereHas('concert')    
-                ->where('datedebut', '>=', now())
-                ->orderBy('datedebut')
-                ->first();
+        $themeActuel = ThemeFestival::where('annee', now()->format('Y'))->first();
 
-        return view('welcome', compact('manifestations', 'themeActuel', 'concertOuverture'));
+        $concertOuverture = Manifestation::with(['lieux','concert.artistes', 'theme_festival'])
+            ->whereHas('concert')
+            ->where('datedebut', '>=', now())
+            ->orderBy('datedebut')
+            ->first();
+
+        $sponsors = Sponsor::query()
+            ->join('rangs_sponsors', 'sponsors.idrang', '=', 'rangs_sponsors.idrang')
+            ->with('rangs_sponsor')
+            ->orderByDesc('rangs_sponsors.quotaplaces')
+            ->orderBy('sponsors.nomsponsor')
+            ->select('sponsors.*')
+            ->get();
+
+
+        return view('welcome', compact('manifestations', 'sponsors', 'themeActuel', 'concertOuverture'));
     }
 }

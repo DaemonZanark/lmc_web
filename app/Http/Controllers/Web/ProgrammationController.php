@@ -61,10 +61,10 @@ class ProgrammationController extends Controller
             'visers.type_public',
             'avis' => function ($query) {
                 $query->where('idetat', 1)
-                    ->orderBy('idavis', 'desc')  
-                    ->limit(10);
-            }
-        ]);    
+                    ->orderBy('idavis', 'desc');
+            },
+            'avis.user',
+        ]);
 
         return view('programmation.show', compact('manifestation'));
     }

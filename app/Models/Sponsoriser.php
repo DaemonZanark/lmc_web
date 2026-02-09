@@ -10,10 +10,10 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class Sponsoriser
- * 
+ *
  * @property int $idsponsor
  * @property int $idtheme
- * 
+ *
  * @property Sponsor $sponsor
  * @property ThemeFestival $theme_festival
  *

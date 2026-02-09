@@ -162,32 +162,26 @@
         </section>
 
 
-        {{-- SECTIONS SUIVANTES SUR LE MÊME FOND + HALOS --}}
+
         <div class="relative">
             <div class="absolute inset-0 pointer-events-none">
-                {{-- halo principal rose/rouge côté gauche, qui commence déjà sous le hero --}}
                 <div class="absolute -left-40 -top-24 h-96 w-96 rounded-full bg-[#F56476]/30 blur-3xl"></div>
-                {{-- halo bleu côté droit --}}
                 <div class="absolute right-[-6rem] top-40 h-[22rem] w-[22rem] rounded-full bg-[#008DD5]/25 blur-3xl">
                 </div>
-                {{-- halo doux beige au centre bas --}}
-                <div
-                    class="absolute left-1/2 bottom-[-4rem] -translate-x-1/2 h-[18rem] w-[18rem] rounded-full bg-[#EBCBC2]/25 blur-3xl">
+                <div class="absolute left-1/2 bottom-[-4rem] -translate-x-1/2 h-[18rem] w-[18rem] rounded-full bg-[#EBCBC2]/25 blur-3xl">
                 </div>
-
             </div>
 
 
-            {{-- Section Programmation --}}
             <section id="programmation" class="py-24 relative ">
-                {{-- Halos --}}
+
                 <div class="absolute inset-0 pointer-events-none">
                     <div class="absolute top-1/4 right-1/3 w-96 h-96 bg-[#E43F6F]/15 rounded-full blur-3xl"></div>
                     <div class="absolute bottom-1/4 left-1/4 w-80 h-80 bg-[#008DD5]/15 rounded-full blur-3xl"></div>
                 </div>
 
                 <div class="container mx-auto px-4 relative z-10">
-                    {{-- Header section --}}
+
                     <div class="text-center mb-16">
                         <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#008DD5] via-[#F56476] to-[#E43F6F] bg-clip-text text-transparent">
                             Programmation
@@ -198,14 +192,13 @@
                     </div>
 
                     @if($manifestations && $manifestations->count() > 0)
-                        {{-- Grille des manifestations --}}
+
                         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-12">
                             @foreach($manifestations as $manifestation)
                                 <x-manifestation-card :manifestation="$manifestation" />
                             @endforeach
                         </div>
 
-                        {{-- Bouton voir toute la programmation --}}
                         <div class="text-center">
                             <a href="{{ route('programmation.index') }}"
                             class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#008DD5] to-[#E43F6F] rounded-full text-white font-semibold hover:scale-105 transition-transform shadow-lg shadow-[#008DD5]/30">
@@ -227,129 +220,210 @@
                 </div>
             </section>
 
+            <div class="relative">
+                <div class="absolute inset-0 pointer-events-none">
 
-            {{-- SECTION UNIVERS + SPONSORS DANS UN SEUL PANNEAU CLAIR --}}
-            <section class="relative pb-16 sm:pb-20 pt-12 sm:pt-16">
-                <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-                    <div
-                        class="rounded-3xl bg-white/95 shadow-xl border border-[#EBCBC2]/70 px-6 py-8 sm:px-8 sm:py-10 space-y-10">
+                    <div class="absolute -left-40 -top-24 h-96 w-96 rounded-full bg-[#F56476]/30 blur-3xl"></div>
 
-                        {{-- Univers --}}
-                        <div>
-                            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                                <h2 class="text-xl sm:text-2xl font-semibold text-[#373F51]">
-                                    L’univers Cale Son
-                                </h2>
-                                <span class="inline-flex items-center gap-2 text-xs text-[#373F51]/70">
-                                    <ion-icon name="planet-outline" class="w-4 h-4"></ion-icon>
-                                    <span>Terres de légendes • Entre racines et futur</span>
-                                </span>
+                    <div class="absolute right-[-6rem] top-40 h-[22rem] w-[22rem] rounded-full bg-[#008DD5]/25 blur-3xl"></div>
+
+                    <div class="absolute left-1/2 bottom-[-4rem] -translate-x-1/2 h-[18rem] w-[18rem] rounded-full bg-[#EBCBC2]/25 blur-3xl"></div>
+                </div>
+
+
+                {{-- SECTION UNIVERS + SPONSORS DANS UN SEUL PANNEAU --}}
+                <section class="relative pb-16 sm:pb-20 pt-12 sm:pt-16">
+                    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                        <div class="rounded-3xl bg-white/95 shadow-xl border border-white/40 px-6 py-8 sm:px-8 sm:py-10 space-y-10">
+
+                            {{-- Univers --}}
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                                    <h2 class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#008DD5] via-[#F56476] to-[#E43F6F] bg-clip-text text-transparent">
+                                        L’univers Cale Son
+                                    </h2>
+                                    <span class="inline-flex items-center gap-2 text-xs text-[#111827]/70">
+                                        <ion-icon name="planet-outline" class="w-4 h-4"></ion-icon>
+                                        <span>Terres de légendes • Entre racines et futur</span>
+                                    </span>
+                                </div>
+
+                                <div class="grid gap-5 md:grid-cols-4">
+                                    <div class="rounded-2xl bg-[#EBCBC2]/70 px-4 py-5">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F56476] text-white text-lg">
+                                                <ion-icon name="musical-notes-outline"></ion-icon>
+                                            </span>
+                                            <p class="text-sm font-semibold text-[#111827]">Musique</p>
+                                        </div>
+                                        <p class="text-xs text-[#111827]/80">
+                                            Scènes live et artistes émergents autour des mythes et légendes.
+                                        </p>
+                                    </div>
+
+                                    <div class="rounded-2xl bg-[#EBCBC2]/70 px-4 py-5">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#008DD5] text-white text-lg">
+                                                <ion-icon name="chatbubbles-outline"></ion-icon>
+                                            </span>
+                                            <p class="text-sm font-semibold text-[#111827]">Conférences</p>
+                                        </div>
+                                        <p class="text-xs text-[#111827]/80">
+                                            Rencontres et débats pour questionner les légendes d’hier et de demain.
+                                        </p>
+                                    </div>
+
+                                    <div class="rounded-2xl bg-[#EBCBC2]/70 px-4 py-5">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E43F6F] text-white text-lg">
+                                                <ion-icon name="color-palette-outline"></ion-icon>
+                                            </span>
+                                            <p class="text-sm font-semibold text-[#111827]">Ateliers</p>
+                                        </div>
+                                        <p class="text-xs text-[#111827]/80">
+                                            Création visuelle, jeux et expériences participatives.
+                                        </p>
+                                    </div>
+
+                                    <div class="rounded-2xl bg-[#EBCBC2]/70 px-4 py-5">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#373F51] text-white text-lg">
+                                                <ion-icon name="sparkles-outline"></ion-icon>
+                                            </span>
+                                            <p class="text-sm font-semibold text-[#111827]">Expérience</p>
+                                        </div>
+                                        <p class="text-xs text-[#111827]/80">
+                                            Parcours entre lieux culturels, scénographie et installations immersives.
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="grid gap-5 md:grid-cols-4">
-                                <div class="rounded-2xl bg-[#EBCBC2]/70 px-4 py-5">
-                                    <div class="flex items-center gap-2 mb-2">
-                                        <span
-                                            class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F56476] text-white text-lg">
-                                            <ion-icon name="musical-notes-outline"></ion-icon>
-                                        </span>
-                                        <p class="text-sm font-semibold text-[#373F51]">Musique</p>
+                            {{-- séparation douce --}}
+                            <div class="h-px bg-gradient-to-r from-transparent via-[#EBCBC2] to-transparent"></div>
+
+                            {{-- Sponsors --}}
+                            @php
+                                $rankBadgeMap = [
+                                    'Platine'  => 'assets/img/platinum_rank.png',
+                                    'Or'       => 'assets/img/gold_rank.png',
+                                    'Argent'   => 'assets/img/silver_rank.png',
+                                    'Bronze'   => 'assets/img/bronze_rank.png',
+                                    'Unranked' => 'assets/img/unranked_rank.png',
+                                ];
+                            @endphp
+
+                            <div
+                                class="mt-4"
+                                x-data="{
+                                    interval: null,
+                                    start() {
+                                        this.interval = setInterval(() => {
+                                            const track = this.$refs.track;
+                                            if (!track) return;
+
+                                            const cardWidth = track.firstElementChild
+                                                ? track.firstElementChild.getBoundingClientRect().width + 24 // + gap
+                                                : 320;
+
+                                            const maxScroll = track.scrollWidth - track.clientWidth;
+
+                                            if (track.scrollLeft + cardWidth >= maxScroll - 5) {
+                                                track.scrollTo({ left: 0, behavior: 'smooth' });
+                                            } else {
+                                                track.scrollBy({ left: cardWidth, behavior: 'smooth' });
+                                            }
+                                        }, 3500);
+                                    },
+                                    stop() {
+                                        if (this.interval) {
+                                            clearInterval(this.interval);
+                                            this.interval = null;
+                                        }
+                                    }
+                                }"
+                                x-init="start()"
+                                @mouseenter="stop()"
+                                @mouseleave="start()">
+                                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                                    <div>
+                                        <h2 class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#008DD5] via-[#F56476] to-[#E43F6F] bg-clip-text text-transparent">
+                                            Partenaires & sponsors
+                                        </h2>
+                                        <p class="text-xs sm:text-sm text-[#111827]/70">
+                                            Les entreprises qui soutiennent le festival Cale Son.
+                                        </p>
                                     </div>
-                                    <p class="text-xs text-[#373F51]">
-                                        Scènes live et artistes émergents autour des mythes et légendes.
-                                    </p>
+
+                                    @if($sponsors->isNotEmpty())
+                                        <div class="flex items-center gap-2 text-[11px] font-medium text-[#111827]/70">
+                                            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#008DD5]/10 text-[#008DD5]">
+                                                <ion-icon name="trophy-outline" class="w-3 h-3"></ion-icon>
+                                            </span>
+                                            <span>{{ $sponsors->count() }} sponsor{{ $sponsors->count() > 1 ? 's' : '' }} engagés</span>
+                                        </div>
+                                    @endif
                                 </div>
 
-                                <div class="rounded-2xl bg-[#EBCBC2]/70 px-4 py-5">
-                                    <div class="flex items-center gap-2 mb-2">
-                                        <span
-                                            class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#008DD5] text-white text-lg">
-                                            <ion-icon name="chatbubbles-outline"></ion-icon>
-                                        </span>
-                                        <p class="text-sm font-semibold text-[#373F51]">Conférences</p>
-                                    </div>
-                                    <p class="text-xs text-[#373F51]">
-                                        Rencontres et débats pour questionner les légendes d’hier et de demain.
+                                @if($sponsors->isEmpty())
+                                    <p class="text-sm text-[#111827]/70">
+                                        Les premiers partenaires seront bientôt annoncés.
                                     </p>
-                                </div>
+                                @else
+                                    <div class="relative">
+                                        <div class="pointer-events-none absolute inset-0">
+                                            <div class="absolute top-1/3 right-10 w-64 h-64 bg-[#E43F6F]/10 rounded-full blur-3xl"></div>
+                                            <div class="absolute bottom-0 left-10 w-56 h-56 bg-[#008DD5]/10 rounded-full blur-3xl"></div>
+                                        </div>
 
-                                <div class="rounded-2xl bg-[#EBCBC2]/70 px-4 py-5">
-                                    <div class="flex items-center gap-2 mb-2">
-                                        <span
-                                            class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E43F6F] text-white text-lg">
-                                            <ion-icon name="color-palette-outline"></ion-icon>
-                                        </span>
-                                        <p class="text-sm font-semibold text-[#373F51]">Ateliers</p>
+                                        <div
+                                            x-ref="track"
+                                            class="relative z-10 flex gap-5 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-[#EBCBC2]/80 scrollbar-track-transparent"
+                                        >
+                                            @foreach($sponsors as $sponsor)
+                                                @php
+                                                    $rang = $sponsor->rangs_sponsor?->libellerang ?? 'Unranked';
+                                                    $badgePath = $rankBadgeMap[$rang] ?? $rankBadgeMap['Unranked'];
+                                                @endphp
+
+                                                    <article class="min-w-[260px] max-w-xs flex-shrink-0">
+                                                        <div class="h-full rounded-2xl bg-[#0E1016] text-white shadow-xl border border-white/10 overflow-hidden flex flex-col">
+                                                            {{-- bandeau haut gradient --}}
+                                                            <div class="h-1.5 bg-gradient-to-r from-[#008DD5] via-[#F56476] to-[#E43F6F]"></div>
+
+                                                            <div class="p-4 sm:p-5 flex-1 flex flex-col gap-3">
+                                                                <div class="flex items-start justify-between gap-3">
+                                                                    <div class="flex items-center gap-3">
+                                                                        <img
+                                                                            src="{{ asset($badgePath) }}"
+                                                                            alt="Badge {{ $rang }}"
+                                                                            class="h-10 w-10 object-contain drop-shadow"
+                                                                        >
+                                                                        <div>
+                                                                            <h3 class="text-sm sm:text-base font-semibold">
+                                                                                {{ $sponsor->nomsponsor }}
+                                                                            </h3>
+                                                                            <p class="text-[11px] text-white/60">
+                                                                                Rang {{ strtolower($rang) }}
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </article>
+                                                @endforeach
+                                        </div>
                                     </div>
-                                    <p class="text-xs text-[#373F51]">
-                                        Création visuelle, jeux et expériences participatives.
-                                    </p>
-                                </div>
-
-                                <div class="rounded-2xl bg-[#EBCBC2]/70 px-4 py-5">
-                                    <div class="flex items-center gap-2 mb-2">
-                                        <span
-                                            class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#373F51] text-white text-lg">
-                                            <ion-icon name="sparkles-outline"></ion-icon>
-                                        </span>
-                                        <p class="text-sm font-semibold text-[#373F51]">Expérience</p>
-                                    </div>
-                                    <p class="text-xs text-[#373F51]">
-                                        Parcours entre lieux culturels, scénographie et installations immersives.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- séparation douce --}}
-                        <div class="h-px bg-gradient-to-r from-transparent via-[#EBCBC2] to-transparent"></div>
-
-                        {{-- Sponsors --}}
-                        <div>
-                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                                <h2 class="text-xl sm:text-2xl font-semibold text-[#373F51]">
-                                    Partenaires & sponsors
-                                </h2>
-                                <p class="text-xs text-[#373F51]/70">
-                                    Niveaux Platine, Or, Argent et Bronze avec quotas de places offerts.
+                                @endif
+                                <p class="mt-5 text-xs text-[#111827]/80">
+                                    Vous souhaitez rejoindre l’aventure Cale Son ? Contactez l’équipe pour connaître les modalités de partenariat.
                                 </p>
                             </div>
-
-                            <p class="text-sm text-[#373F51] mb-5">
-                                Les partenaires soutiennent le festival et bénéficient d’une présence sur l’ensemble des supports de communication.
-                            </p>
-
-                            <div class="grid gap-4 md:grid-cols-4 text-xs text-[#373F51]">
-                                <div
-                                    class="h-20 rounded-xl border border-dashed border-[#373F51]/30 bg-white/80 flex flex-col items-center justify-center">
-                                    <p class="font-semibold text-[#373F51] mb-1">Platine</p>
-                                    <span class="text-[11px] text-[#373F51]/70">Logo sponsor</span>
-                                </div>
-                                <div
-                                    class="h-20 rounded-xl border border-dashed border-[#373F51]/30 bg-white/80 flex flex-col items-center justify-center">
-                                    <p class="font-semibold text-[#373F51] mb-1">Or</p>
-                                    <span class="text-[11px] text-[#373F51]/70">Logo sponsor</span>
-                                </div>
-                                <div
-                                    class="h-20 rounded-xl border border-dashed border-[#373F51]/30 bg-white/80 flex flex-col items-center justify-center">
-                                    <p class="font-semibold text-[#373F51] mb-1">Argent</p>
-                                    <span class="text-[11px] text-[#373F51]/70">Logo sponsor</span>
-                                </div>
-                                <div
-                                    class="h-20 rounded-xl border border-dashed border-[#373F51]/30 bg-white/80 flex flex-col items-center justify-center">
-                                    <p class="font-semibold text-[#373F51] mb-1">Bronze</p>
-                                    <span class="text-[11px] text-[#373F51]/70">Logo sponsor</span>
-                                </div>
-                            </div>
-
-                            <p class="mt-5 text-xs text-[#373F51]/80">
-                                Vous souhaitez rejoindre l’aventure Cale Son ? Contactez l’équipe pour connaître les modalités de partenariat.
-                            </p>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            </div>
         </div>
     </main>
-
 </x-guest-layout>
