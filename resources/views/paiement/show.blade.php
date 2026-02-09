@@ -23,14 +23,14 @@
                         Confirmation de paiement
                     </h1>
                     <p class="text-sm text-white/60">
-                        Vérifiez le récapitulatif puis simulez la validation de votre banque.
+                        Vérifiez le récapitulatif puis valider votre commande.
                     </p>
                 </div>
 
                 <div class="hidden md:flex items-center gap-2 px-4 py-2 rounded-full bg-[#1B1F2A]/80 border border-white/10">
                     <ion-icon name="card-outline" class="w-5 h-5 text-[#4cc9ff]"></ion-icon>
                     <span class="text-xs text-white/70">
-                        Paiement sécurisé (simulation)
+                        Paiement sécurisé
                     </span>
                 </div>
             </div>
@@ -95,14 +95,9 @@
                 <div class="flex items-center gap-2 mb-2">
                     <ion-icon name="shield-checkmark-outline" class="w-5 h-5 text-emerald-400"></ion-icon>
                     <h2 class="text-sm font-semibold">
-                        Simulation de validation bancaire
+                        Validation bancaire
                     </h2>
                 </div>
-
-                <p class="text-xs text-white/60">
-                    Dans un environnement réel, vous seriez redirigé vers la page de votre banque ou d’un prestataire de paiement
-                    (Stripe, PayPal, etc.). Ici, on simule ce comportement pour valider vos réservations.
-                </p>
 
                 <form action="{{ route('paiement.confirmer') }}" method="POST" class="space-y-3">
                     @csrf

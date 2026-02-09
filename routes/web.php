@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Web\AvisController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\EventController;
 use App\Http\Controllers\Web\OtherController;
@@ -13,7 +14,6 @@ use App\Http\Controllers\Web\DemandesProfileController;
 use App\Http\Controllers\Web\ReservationController;
 use App\Http\Controllers\Web\PanierController;
 use App\Http\Controllers\Web\PaiementController;
-use App\Models\Reservation;
 
 Route::get('/', [HomeController::class, 'index'])->name('welcome');
 
@@ -29,6 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/mes-reservations', [ReservationController::class, 'index'])->name('reservations.index');
     Route::get('/programme/{manifestation}/reservations', [ReservationController::class, 'create'])->name('reservations.create');
     Route::post('/programmation/{manifestation}/reservation', [ReservationController::class, 'store'])->name('reservations.store');
+    Route::post('/programmation/{manifestation}/avis', [AvisController::class, 'store'])->name('programmation.avis.store');
     Route::post('/panier/manifestations/{manifestation}', [PanierController::class, 'add'])->name('panier.add');
     Route::get('/panier', [PanierController::class, 'index'])->name('panier.index');
     Route::patch('/panier/manifestations/{manifestation}', [PanierController::class, 'update'])->name('panier.update');
