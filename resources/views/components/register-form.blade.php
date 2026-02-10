@@ -184,7 +184,7 @@
             <div class="pt-2 text-center">
                 <p class="text-xs text-gray-500 leading-relaxed">
                     En vous inscrivant, vous acceptez les
-                    <a href="{{ route('CGU') }}" class="text-[#00a0df] hover:underline underline-offset-2">
+                    <a href="{{ route('cgu') }}" class="text-[#00a0df] hover:underline underline-offset-2">
                         Conditions Générales d’Utilisation
                     </a>.
                 </p>
