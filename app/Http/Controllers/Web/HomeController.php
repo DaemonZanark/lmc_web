@@ -20,6 +20,11 @@ class HomeController extends Controller
             ->limit(3)
             ->get();
 
+        $lesManifs = Manifestation::with(['lieux', 'theme_festival', 'concert', 'atelier', 'conference', 'exposition'])
+            ->where('datedebut', '>=', now())
+            ->orderBy('datedebut')
+            ->get();
+
         $themeActuel = ThemeFestival::where('annee', now()->format('Y'))->first();
 
         $concertOuverture = Manifestation::with(['lieux','concert.artistes', 'theme_festival'])
@@ -37,6 +42,6 @@ class HomeController extends Controller
             ->get();
 
 
-        return view('welcome', compact('manifestations', 'sponsors', 'themeActuel', 'concertOuverture'));
+        return view('welcome', compact('manifestations', 'lesManifs','sponsors', 'themeActuel', 'concertOuverture'));
     }
 }

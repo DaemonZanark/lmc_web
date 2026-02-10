@@ -66,11 +66,11 @@
                                 <p>jours de festival</p>
                             </div>
                             <div>
-                                <p class="text-2xl font-semibold text-white">{{ $manifestations->count() }}+</p>
+                                <p class="text-2xl font-semibold text-white">{{ $lesManifs->count() }}+</p>
                                 <p>manifestations</p>
                             </div>
                             <div>
-                                <p class="text-2xl font-semibold text-white">5</p>
+                                <p class="text-2xl font-semibold text-white">{{ $sponsors->count() }}</p>
                                 <p>sites partenaires</p>
                             </div>
                         </div>
